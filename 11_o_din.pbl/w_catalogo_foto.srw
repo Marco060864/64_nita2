@@ -239,8 +239,14 @@ if ldc_tot_iva=0 then
 		if ll_id_tab_iva=80 then
 			ll_id_ana=tab_1.tabpage_1.dw_1.getitemnumber(1, "id_anagrafica")
 			ldt_data_doc=tab_1.tabpage_1.dw_1.getitemdate(1, "documento_data_documento")
-			ls_return="Operazione non imponibile ai sensi dello Art. 8 sec. C. D.P.R. 633 del 26-10-72 e modifiche successive  come  da Vs. dichiarazione di intento N. "&
-			+f_dich_intento_2017(ll_id_ana, ldt_data_doc, "", il_id_doc)
+			//20261201 testo unico IVA: dal 2027 art. 45 c.1 lett. d) D.Lgs. 10/2026 al posto dell art. 8 DPR 633/72
+			if ldt_data_doc >= date("2027-01-01") then
+				ls_return="Operazione non imponibile ai sensi dello Art. 45 c.1 lett. d) D.Lgs. 10/2026 come da Vs. dichiarazione di intento N. "&
+				+f_dich_intento_2017(ll_id_ana, ldt_data_doc, "", il_id_doc)
+			else
+				ls_return="Operazione non imponibile ai sensi dello Art. 8 sec. C. D.P.R. 633 del 26-10-72 e modifiche successive  come  da Vs. dichiarazione di intento N. "&
+				+f_dich_intento_2017(ll_id_ana, ldt_data_doc, "", il_id_doc)
+			end if
 			ls_return=left(ls_return, len(ls_return) - 11)
 			tab_1.tabpage_1.dw_1.modify("t_dich_intento.text='"+ls_return+"'") 
 		end if
@@ -251,8 +257,14 @@ if ldc_tot_iva=0 then
 	//	ll_id_tab_iva=tab_1.tabpage_1.dw_1.getitemnumber(1, "sog_commerciale_id_tab_iva")
 			ll_id_ana=tab_1.tabpage_1.dw_1.getitemnumber(1, "id_anagrafica")
 			ldt_data_doc=tab_1.tabpage_1.dw_1.getitemdate(1, "documento_data_documento")
-			ls_return="Operazione non imponibile ai sensi dello Art. 8 sec. C. D.P.R. 633 del 26-10-72 e modifiche successive  come  da Vs. dichiarazione di intento N. "&
-			+f_dich_intento_2017(ll_id_ana, ldt_data_doc, "", il_id_doc)
+			//20261201 testo unico IVA: dal 2027 art. 45 c.1 lett. d) D.Lgs. 10/2026 al posto dell art. 8 DPR 633/72
+			if ldt_data_doc >= date("2027-01-01") then
+				ls_return="Operazione non imponibile ai sensi dello Art. 45 c.1 lett. d) D.Lgs. 10/2026 come da Vs. dichiarazione di intento N. "&
+				+f_dich_intento_2017(ll_id_ana, ldt_data_doc, "", il_id_doc)
+			else
+				ls_return="Operazione non imponibile ai sensi dello Art. 8 sec. C. D.P.R. 633 del 26-10-72 e modifiche successive  come  da Vs. dichiarazione di intento N. "&
+				+f_dich_intento_2017(ll_id_ana, ldt_data_doc, "", il_id_doc)
+			end if
 			ls_return=left(ls_return, len(ls_return) - 11)
 			tab_1.tabpage_1.dw_1.modify("t_dich_intento.text='"+ls_return+"'") 
 		end if
@@ -263,8 +275,14 @@ if ldc_tot_iva=0 then
 		if ll_id_tab_iva =57 then 
 			ll_id_ana=tab_1.tabpage_1.dw_1.getitemnumber(1, "id_anagrafica")
 			ldt_data_doc=tab_1.tabpage_1.dw_1.getitemdate(1, "documento_data_documento")
-			ls_return="Operazione non imponibile ai sensi dello Art. 8 sec. C. D.P.R. 633 del 26-10-72 e modifiche successive  come  da Vs. dichiarazione di intento N. "&
-			+f_dich_intento_2017(ll_id_ana, ldt_data_doc, "", il_id_doc)
+			//20261201 testo unico IVA: dal 2027 art. 45 c.1 lett. d) D.Lgs. 10/2026 al posto dell art. 8 DPR 633/72
+			if ldt_data_doc >= date("2027-01-01") then
+				ls_return="Operazione non imponibile ai sensi dello Art. 45 c.1 lett. d) D.Lgs. 10/2026 come da Vs. dichiarazione di intento N. "&
+				+f_dich_intento_2017(ll_id_ana, ldt_data_doc, "", il_id_doc)
+			else
+				ls_return="Operazione non imponibile ai sensi dello Art. 8 sec. C. D.P.R. 633 del 26-10-72 e modifiche successive  come  da Vs. dichiarazione di intento N. "&
+				+f_dich_intento_2017(ll_id_ana, ldt_data_doc, "", il_id_doc)
+			end if
 			tab_1.tabpage_1.dw_1.modify("t_dich_intento.text='"+ls_return+"'") 
 		end if
 	end if

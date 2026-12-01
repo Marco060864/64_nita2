@@ -21,6 +21,9 @@ decimal{6} ldc_prezzo_metallo[]
 decimal{2} ldc_imp, ldc_iva, ldc_aliq, ldc_detraibile, ldc_capitale_sociale, ldc_imp_tot_documento, ldc_orafo_titolo, ldc_spese_bollo, ldc_qta_beni[], ldc_prezzo_totale[]
 decimal{2} ldc_imp_metallo[], ldc_fino_calo[], ldc_imp_tot_doc_valuta, ldc_imp_acconto, ldc_perc_ali_acconto
 blob lblb_UTF8
+string ls_rif_norm_2027, ls_natura_2027, ls_cod_2027, ls_vecchio_2027, ls_msg_2027 //20261201 testo unico IVA
+integer li_sqlcode_2027
+long ll_id_iva_2027
 string Xml_str, strFileName, strXML, ls_riferimento_testo[], ls_natura_iva_acconto,ls_des_riga_acconto
 string ls_id_num_fat_collegata[], ls_data_fat_collegata[], ls_rif_linea_fat_collegata[],  ls_num_item_fat_collegata[], ls_cod_commessa_fat_collegata[], ls_cod_CUP_fat_collegata[], ls_cod_CIG_fat_collegata[]
 integer li_FileNum, li_test, li_ret, li_righe, i, li_elementi, a, b, c, e, f, m, li_righe_castelletto, li_num_linea, li_num_righe_effettive
@@ -251,6 +254,36 @@ for b=1 to li_righe_castelletto //spostato sotto alla select che recupera data d
 //	if ls_aliq_iva_riep[b]="0" then lb_esente=true
 	ls_es_iva_riepilogo[b] =ds_cast_iva.getitemstring(b, "esigibilita")
 	ls_rif_norm_riepilogo[b]=ds_cast_iva.getitemstring(b, "des_estesa")
+	//20261201 Testo unico IVA (D.Lgs. 10/2026): per i documenti dal 01/01/2027 il riferimento normativo
+	//viene da dba.tab_iva.des_estesa_2027; se manca su un codice con Natura chiede all utente se creare l XML col vecchio
+	if date(ls_data) >= date("2027-01-01") then
+		ll_id_iva_2027 = ds_cast_iva.getitemnumber(b, "id_tab_iva")
+		setnull(ls_rif_norm_2027)
+		select des_estesa_2027 into :ls_rif_norm_2027 from dba.tab_iva where id_tab_iva = :ll_id_iva_2027;
+		li_sqlcode_2027 = sqlca.sqlcode
+		if isnull(ls_rif_norm_2027) then ls_rif_norm_2027 = ""
+		ls_rif_norm_2027 = trim(ls_rif_norm_2027)
+		ls_natura_2027 = ds_cast_iva.getitemstring(b, "natura")
+		if isnull(ls_natura_2027) then ls_natura_2027 = ""
+		if ls_rif_norm_2027 > "" then
+			ls_rif_norm_riepilogo[b] = ls_rif_norm_2027
+		elseif trim(ls_natura_2027) > "" then
+			//codice con Natura (non imponibile, esente, escluso, reverse charge) senza il testo nuovo: decide l utente
+			ls_cod_2027 = ds_cast_iva.getitemstring(b, "codice")
+			if isnull(ls_cod_2027) then ls_cod_2027 = ""
+			ls_vecchio_2027 = ls_rif_norm_riepilogo[b]
+			if isnull(ls_vecchio_2027) then ls_vecchio_2027 = ""
+			if li_sqlcode_2027 = -1 then
+				ls_msg_2027 = "Nel database manca la colonna des_estesa_2027: va eseguito lo script sql_agg 2026_12."
+			else
+				ls_msg_2027 = "Il codice IVA " + ls_cod_2027 + " (natura " + ls_natura_2027 + ") non ha il riferimento normativo del testo unico IVA (colonna des_estesa_2027 vuota)."
+			end if
+			ls_msg_2027 += "~r~n~r~nLa fattura e del " + string(date(ls_data), "dd/mm/yyyy") + ": dal 01/01/2027 il riferimento normativo deve citare il D.Lgs. 10/2026 (testo unico IVA)."
+			ls_msg_2027 += "~r~n~r~nRiferimento che andrebbe nell XML: " + ls_vecchio_2027
+			ls_msg_2027 += "~r~n~r~nSi = crea l XML lo stesso con questo riferimento~r~nNo = non crea l XML (prima va completata la tabella IVA)"
+			if messagebox("Testo unico IVA 2027", ls_msg_2027, Question!, YesNo!, 2) = 2 then return ""
+		end if
+	end if
 	if isnull(ls_rif_norm_riepilogo[b]) or ls_rif_norm_riepilogo[b]<="" then //
 		messagebox("Attenzione!", "Tabella TAB_IVA: non è valorizzato il campo 'DES_ESTESA'! Il valore del campo è il riferimento normativo riportato in fattura.") //
 		return ""

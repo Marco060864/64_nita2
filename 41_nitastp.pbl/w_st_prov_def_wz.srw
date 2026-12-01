@@ -297,8 +297,14 @@ if upper(ls_test)=upper(is_nome_report) then
 				if ldt_data_doc>= date("2017/03/01") then //upper(is_nome_report)="D_FATTURA_S2" then
 					ll_id_ana=ds_stampa.getitemnumber(1, "id_anagrafica")
 					
-					ls_return="Operazione non imponibile ai sensi dello Art. 8 2° C. D.P.R. 633 del 26/10/72 e modifiche successive  come  da Vs. dichiarazione di intento N. "&
-					+f_dich_intento_2017(ll_id_ana, ldt_data_doc, " ", il_id_doc)
+					//20261201 testo unico IVA: dal 2027 art. 45 c.1 lett. d) D.Lgs. 10/2026 al posto dell art. 8 DPR 633/72
+					if ldt_data_doc >= date("2027-01-01") then
+						ls_return="Operazione non imponibile ai sensi dello Art. 45 c.1 lett. d) D.Lgs. 10/2026 come da Vs. dichiarazione di intento N. "&
+						+f_dich_intento_2017(ll_id_ana, ldt_data_doc, " ", il_id_doc)
+					else
+						ls_return="Operazione non imponibile ai sensi dello Art. 8 2° C. D.P.R. 633 del 26/10/72 e modifiche successive  come  da Vs. dichiarazione di intento N. "&
+						+f_dich_intento_2017(ll_id_ana, ldt_data_doc, " ", il_id_doc)
+					end if
 					ds_stampa.modify("t_dich_intento.text='"+ls_return+"'")
 				end if
 				//21032017 fine
@@ -1341,8 +1347,14 @@ if ls_path_libreria> " " then
 	If ls_tipo_reg='IV' then
 		ll_id_ana=ds_stampa.getitemnumber(1, "id_anagrafica")
 	//	ldt_data_doc=ds_stampa.getitemdate(1, "documento_data_documento")
-		ls_return="Operazione non imponibile ai sensi dello Art. 8 2° C. D.P.R. 633 del 26/10/72 e modifiche successive  come  da Vs. dichiarazione di intento N. "&
-		+f_dich_intento_2017(ll_id_ana, ldt_data_doc, "", il_id_doc)
+		//20261201 testo unico IVA: dal 2027 art. 45 c.1 lett. d) D.Lgs. 10/2026 al posto dell art. 8 DPR 633/72
+		if ldt_data_doc >= date("2027-01-01") then
+			ls_return="Operazione non imponibile ai sensi dello Art. 45 c.1 lett. d) D.Lgs. 10/2026 come da Vs. dichiarazione di intento N. "&
+			+f_dich_intento_2017(ll_id_ana, ldt_data_doc, "", il_id_doc)
+		else
+			ls_return="Operazione non imponibile ai sensi dello Art. 8 2° C. D.P.R. 633 del 26/10/72 e modifiche successive  come  da Vs. dichiarazione di intento N. "&
+			+f_dich_intento_2017(ll_id_ana, ldt_data_doc, "", il_id_doc)
+		end if
 		ds_stampa.modify("t_dich_intento.text='"+ls_return+"'") 
 		//inserisco galvanica specchietto solo se è d_fattura_s2 silver 18-10-2019
 		if cbx_galvanica.checked and is_nome_report="D_FATTURA_S2" then
@@ -2381,6 +2393,10 @@ ls_azienda+"~r~n"+&
 "La preghiamo di eliminarlo senza copiarlo e di non inoltrarlo a terzi,~r~n"+&
 "dandocene gentilmente comunicazione. ~r~n"+&
 "Grazie."
+//20261201 testo unico IVA: dal 2027 la fattura e l art. 72 D.Lgs. 10/2026 (ex art. 21 DPR 633/72)
+if today() >= date("2027-01-01") then
+	if pos(ls_testo, "ARTICOLO 21 DPR 633/72") > 0 then ls_testo = replace(ls_testo, pos(ls_testo, "ARTICOLO 21 DPR 633/72"), 22, "ARTICOLO 72 D.LGS. 10/2026")
+end if
 
 
 select num_riferimento
@@ -2505,8 +2521,14 @@ if ls_path_libreria> " " then
 	If ls_tipo_reg='IV' then
 		ll_id_ana=ds_stampa.getitemnumber(1, "id_anagrafica")
 	//	ldt_data_doc=ds_stampa.getitemdate(1, "documento_data_documento")
-		ls_return="Operazione non imponibile ai sensi dello Art. 8 2° C. D.P.R. 633 del 26/10/72 e modifiche successive  come  da Vs. dichiarazione di intento N. "&
-		+f_dich_intento_2017(ll_id_ana, ldt_data_doc, "", il_id_doc)
+		//20261201 testo unico IVA: dal 2027 art. 45 c.1 lett. d) D.Lgs. 10/2026 al posto dell art. 8 DPR 633/72
+		if ldt_data_doc >= date("2027-01-01") then
+			ls_return="Operazione non imponibile ai sensi dello Art. 45 c.1 lett. d) D.Lgs. 10/2026 come da Vs. dichiarazione di intento N. "&
+			+f_dich_intento_2017(ll_id_ana, ldt_data_doc, "", il_id_doc)
+		else
+			ls_return="Operazione non imponibile ai sensi dello Art. 8 2° C. D.P.R. 633 del 26/10/72 e modifiche successive  come  da Vs. dichiarazione di intento N. "&
+			+f_dich_intento_2017(ll_id_ana, ldt_data_doc, "", il_id_doc)
+		end if
 		ds_stampa.modify("t_dich_intento.text='"+ls_return+"'") 
 		//inserisco galvanica specchietto solo se è d_fattura_s2 silver 18-10-2019
 		if cbx_galvanica.checked and is_nome_report="D_FATTURA_S2" then

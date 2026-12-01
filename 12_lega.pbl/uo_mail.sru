@@ -1116,8 +1116,14 @@ if ls_path_libreria> " " then
 	If ls_tipo_reg='IV' then
 		ll_id_ana=ds_stampa.getitemnumber(1, "id_anagrafica")
 	//	ldt_data_doc=ds_stampa.getitemdate(1, "documento_data_documento")
-		ls_dich_intento="Operazione non imponibile ai sensi dello Art. 8 2° C. D.P.R. 633 del 26/10/72 e modifiche successive  come  da Vs. dichiarazione di intento N. "&
-		+f_dich_intento_2017(ll_id_ana, ldt_data_doc, "", al_id_doc)
+		//20261201 testo unico IVA: dal 2027 art. 45 c.1 lett. d) D.Lgs. 10/2026 al posto dell art. 8 DPR 633/72
+		if ldt_data_doc >= date("2027-01-01") then
+			ls_dich_intento="Operazione non imponibile ai sensi dello Art. 45 c.1 lett. d) D.Lgs. 10/2026 come da Vs. dichiarazione di intento N. "&
+			+f_dich_intento_2017(ll_id_ana, ldt_data_doc, "", al_id_doc)
+		else
+			ls_dich_intento="Operazione non imponibile ai sensi dello Art. 8 2° C. D.P.R. 633 del 26/10/72 e modifiche successive  come  da Vs. dichiarazione di intento N. "&
+			+f_dich_intento_2017(ll_id_ana, ldt_data_doc, "", al_id_doc)
+		end if
 		ds_stampa.modify("t_dich_intento.text='"+ls_dich_intento+"'") 
 	end if
 	 //fine 2017-04-19
