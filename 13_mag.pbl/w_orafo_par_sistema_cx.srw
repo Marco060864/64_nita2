@@ -12,8 +12,8 @@ end type
 end forward
 
 global type w_orafo_par_sistema_cx from w_001
-integer width = 2834
-integer height = 1796
+integer width = 2862
+integer height = 2012
 string title = "Parametri di Sistema "
 dw_1 dw_1
 cb_salva cb_salva
@@ -57,7 +57,7 @@ type dw_1 from udw_base within w_orafo_par_sistema_cx
 integer x = 41
 integer y = 160
 integer width = 2725
-integer height = 1452
+integer height = 1616
 boolean bringtotop = true
 string dataobject = "d_orafo_par_sistema_cx"
 boolean vscrollbar = false

@@ -1,6 +1,10 @@
 ﻿forward
 global type w_vedi_xml from w_base
 end type
+type cb_controlla_xml from commandbutton within w_vedi_xml
+end type
+type cb_vedi_fattura from commandbutton within w_vedi_xml
+end type
 type dw_5 from udw_001 within w_vedi_xml
 end type
 type cb_3 from commandbutton within w_vedi_xml
@@ -46,6 +50,8 @@ end forward
 global type w_vedi_xml from w_base
 integer width = 5957
 integer height = 2972
+cb_controlla_xml cb_controlla_xml
+cb_vedi_fattura cb_vedi_fattura
 dw_5 dw_5
 cb_3 cb_3
 cb_p7m cb_p7m
@@ -102,6 +108,8 @@ end function
 on w_vedi_xml.create
 int iCurrent
 call super::create
+this.cb_controlla_xml=create cb_controlla_xml
+this.cb_vedi_fattura=create cb_vedi_fattura
 this.dw_5=create dw_5
 this.cb_3=create cb_3
 this.cb_p7m=create cb_p7m
@@ -143,10 +151,14 @@ this.Control[iCurrent+17]=this.cb_carica
 this.Control[iCurrent+18]=this.dw_2
 this.Control[iCurrent+19]=this.dw_3
 this.Control[iCurrent+20]=this.dw_1
+this.Control[iCurrent+21]=this.cb_controlla_xml
+this.Control[iCurrent+22]=this.cb_vedi_fattura
 end on
 
 on w_vedi_xml.destroy
 call super::destroy
+destroy(this.cb_controlla_xml)
+destroy(this.cb_vedi_fattura)
 destroy(this.dw_5)
 destroy(this.cb_3)
 destroy(this.cb_p7m)
@@ -380,6 +392,130 @@ if ls_cerca> " " then
 		
 	end if
 end if
+end event
+
+type cb_controlla_xml from commandbutton within w_vedi_xml
+integer x = 5440
+integer y = 2608
+integer width = 457
+integer height = 90
+integer taborder = 20
+integer textsize = -8
+integer weight = 700
+fontcharset fontcharset = ansi!
+fontpitch fontpitch = variable!
+fontfamily fontfamily = swiss!
+string facename = "Arial"
+string text = "Controlla XML"
+end type
+
+event clicked;//20261215 controllo di un file XML di fattura elettronica (schema ufficiale e conti dello SdI) prima dell invio
+string ls_path, ls_file
+integer li_ret
+
+ls_path = "C:\nita\fat_elettronica\"
+li_ret = GetFileOpenName("Fattura elettronica da controllare", ls_path, ls_file, "xml", "File XML (*.xml),*.xml,Tutti i file (*.*),*.*", "C:\nita\fat_elettronica")
+if li_ret <> 1 then return
+SetPointer(HourGlass!)
+f_controlla_fat_e(ls_path, 0, false)
+end event
+
+type cb_vedi_fattura from commandbutton within w_vedi_xml
+integer x = 5440
+integer y = 2706
+integer width = 457
+integer height = 90
+integer taborder = 30
+integer textsize = -8
+integer weight = 700
+fontcharset fontcharset = ansi!
+fontpitch fontpitch = variable!
+fontfamily fontfamily = swiss!
+string facename = "Arial"
+string text = "Vedi fattura"
+end type
+
+event clicked;//20261215 apre una fattura elettronica (xml o xml.p7m, emessa o ricevuta) nel visualizzatore vedi_fattura_fe.html.
+//La pagina sta in <ambiente di lavoro>\VEDI_FE (f_ambiente_di_lavoro, di solito c:\64nita). Se ne scrive una copia in
+//<ambiente di lavoro>\VEDI_FE\fatture con dentro il file della fattura in base64 (script "fattura-incorporata") e la si apre con il browser.
+string ls_path, ls_file, ls_dir_iniz, ls_pagina, ls_html, ls_b64, ls_marca, ls_nome, ls_dir, ls_out, ls_vedi_fe
+blob lb_fat, lb_html
+integer li_ret, li_f
+long ll_p
+CoderObject lco
+
+//si parte dalla cartella della fattura caricata nei Parametri, se c'e'
+ls_dir_iniz = "C:\nita\fat_elettronica"
+ls_path = ""
+if dw_3.rowcount() > 0 then ls_path = dw_3.getitemstring(1, "path_xml")
+if isnull(ls_path) then ls_path = ""
+ll_p = LastPos(ls_path, "\")
+if ll_p > 0 then
+	if DirectoryExists(left(ls_path, ll_p - 1)) then ls_dir_iniz = left(ls_path, ll_p - 1)
+end if
+ls_path = ""
+li_ret = GetFileOpenName("Fattura elettronica da vedere", ls_path, ls_file, "xml", "Fatture elettroniche (*.xml;*.p7m),*.xml;*.p7m,Tutti i file (*.*),*.*", ls_dir_iniz)
+if li_ret <> 1 then return
+
+//la pagina del visualizzatore
+//20261215 64_NITA2: la pagina sta nella sottocartella VEDI_FE dell ambiente di lavoro (orafo_par_sistema.ambiente_di_lavoro,
+//vuoto = c:\64nita); niente server2021 fuori da Nitatron
+ls_vedi_fe = f_ambiente_di_lavoro() + "\VEDI_FE"
+ls_pagina = ls_vedi_fe + "\vedi_fattura_fe.html"
+if not FileExists(ls_pagina) then
+	messagebox("Vedi fattura", "Non trovo la pagina del visualizzatore:~r~n" + ls_pagina + "~r~n~r~nCopiare vedi_fattura_fe.html nella cartella " + ls_vedi_fe + ".", StopSign!)
+	return
+end if
+
+SetPointer(HourGlass!)
+//fattura e pagina lette come byte (StreamMode: il file si legge tutto)
+li_f = FileOpen(ls_path, StreamMode!, Read!, Shared!)
+if li_f < 0 then
+	messagebox("Vedi fattura", "Non riesco a leggere il file:~r~n" + ls_path, StopSign!)
+	return
+end if
+FileReadEx(li_f, lb_fat)
+FileClose(li_f)
+li_f = FileOpen(ls_pagina, StreamMode!, Read!, Shared!)
+if li_f < 0 then
+	messagebox("Vedi fattura", "Non riesco a leggere la pagina:~r~n" + ls_pagina, StopSign!)
+	return
+end if
+FileReadEx(li_f, lb_html)
+FileClose(li_f)
+ls_html = String(lb_html, EncodingUTF8!)
+
+lco = create CoderObject
+ls_b64 = lco.Base64Encode(lb_fat)
+destroy lco
+if isnull(ls_b64) then ls_b64 = ""
+
+//il file va nello script vuoto della pagina
+ls_marca = 'id="fattura-incorporata" data-nome="">'
+ll_p = pos(ls_html, ls_marca)
+if ll_p = 0 then
+	messagebox("Vedi fattura", "La pagina " + ls_pagina + " non e' quella giusta (manca lo script fattura-incorporata).", StopSign!)
+	return
+end if
+ls_nome = ls_file
+if isnull(ls_nome) or ls_nome = "" then ls_nome = "fattura.xml"
+ls_html = replace(ls_html, ll_p, len(ls_marca), 'id="fattura-incorporata" data-nome="' + ls_nome + '">' + ls_b64)
+
+//20261215 64_NITA2: le copie aperte vanno in VEDI_FE\fatture, accanto alla pagina
+ls_dir = ls_vedi_fe + "\fatture"
+if not DirectoryExists(ls_dir) then CreateDirectory(ls_dir)
+ls_out = ls_dir + "\" + ls_nome + ".html"
+li_f = FileOpen(ls_out, StreamMode!, Write!, LockWrite!, Replace!)
+if li_f < 0 then
+	messagebox("Vedi fattura", "Non riesco a scrivere il file:~r~n" + ls_out, StopSign!)
+	return
+end if
+FileWriteEx(li_f, Blob(ls_html, EncodingUTF8!))
+FileClose(li_f)
+
+//come f_apri_help: explorer passa il file al browser predefinito
+li_ret = run("explorer.exe ~"" + ls_out + "~"")
+if li_ret <> 1 then messagebox("Vedi fattura", "Non riesco ad aprire la pagina:~r~n" + ls_out, StopSign!)
 end event
 
 type cb_trova from commandbutton within w_vedi_xml

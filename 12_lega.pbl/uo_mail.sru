@@ -22,6 +22,7 @@ public subroutine of_allega_files (long al_id_doc, string as_mostra_prezzi)
 public subroutine of_send_mail (string as_cod_riga, string as_html, boolean ab_crea_log, boolean ab_debug)
 public function string of_crea_pdf (long al_id_doc, string as_vedi_prezzo, string as_ordina)
 public subroutine of_new_mailsender (string as_cod_riga, string as_html, boolean ab_crea_log, boolean ab_debug)
+public function string of_invia_mailkit (string as_host, long al_porta, string as_sicurezza, string as_utente, string as_password, string as_mittente, string as_nome_mittente, string as_destinatari, string as_cc, string as_oggetto, string as_testo, string as_html, string as_allegati, string as_file_log, string as_ccn, string as_rispondi_a)
 end prototypes
 
 public subroutine of_prepara_campi_mail (long al_id_doc);string ls_des_prof, ls_destinatario, ls_azienda,ls_cod_prof, ls_num_doc, ls_nome_report, ls_indirizzo_e_mail
@@ -1157,6 +1158,8 @@ end function
 public subroutine of_new_mailsender (string as_cod_riga, string as_html, boolean ab_crea_log, boolean ab_debug);//202608 si invia con smtp di powerbuilder (ora ce l'ha)
 string ls_logfile, ls_mittente, ls_server, ls_errormsg, ls_testo, ls_encrypt, ls_uid, ls_pwd, ls_auth, ls_allegati, ls_destinatari_mail, ls_reply, ls_array_mail[], ls_array_null[]
 string ls_cod_azienda, ls_gia_presente, ls_tmp_mail
+//20261203 per la DLL MailKit (porta 465 e ripiego quando lo SMTPClient di PB fallisce)
+string ls_dest_validi, ls_cc_validi, ls_testo_semplice, ls_html_dll, ls_log_dll, ls_esito_dll, ls_err_pb, ls_via, ls_ccn_dll
 long ll_dest_ok, ll_dest_scartati
 s_split sl_split, sl_split_vuoto
 integer li_rc, lui_port, I, li_idx, li_upperbound
@@ -1205,13 +1208,17 @@ if messagebox("Attenzione!", ls_mittente+ " invierà la mail e i suoi allegati a
 	ls_uid = of_rec_dati_server(as_cod_riga, "user_id")
 	ls_pwd =of_rec_dati_server(as_cod_riga, "password")
 	ls_auth=of_rec_dati_server(as_cod_riga, "auth")
-	
+	//20261203 il testo semplice serve alla DLL MailKit, prima che diventi html
+	ls_testo_semplice = is_mail.s_testo
+	if isnull(ls_testo_semplice) then ls_testo_semplice = ""
+
 	If as_html='S' Then
 		ls_testo="<html><body bgcolor='#FFFFFF' topmargin=8 leftmargin=8><h2>"
 		ls_testo += of_replace_all(is_mail.s_testo, "~r~n", "<br>") + "</h2>"
 	     ls_testo += "</body></html>"
 		 is_mail.s_testo=ls_testo
 		lnv_smtp.Message.HTMLBody = ls_testo
+		ls_html_dll = ls_testo   //20261203
 	else
 			ls_testo = is_mail.s_testo
 	End If
@@ -1224,6 +1231,7 @@ if messagebox("Attenzione!", ls_mittente+ " invierà la mail e i suoi allegati a
      // Aggiungo destinatario
 	  if f_validemail(ls_array_mail[i], ls_errormsg) then  //20260322: questo da riportare in ogni indirizzo trovato... anche sotto su cc e poi su bcc..
     		lnv_smtp.message.addrecipient(ls_array_mail[i])
+			ls_dest_validi += ls_array_mail[i] + ";"   //20261203 per la DLL MailKit
 			ll_dest_ok = ll_dest_ok + 1                //20260905 conto quelli buoni
 	  else
 		  messagebox("Attenzione!", "Destinatario "+ls_errormsg)
@@ -1241,6 +1249,7 @@ if messagebox("Attenzione!", ls_mittente+ " invierà la mail e i suoi allegati a
 	     // Aggiungo CC
 		if f_validemail(ls_array_mail[i], ls_errormsg) then  //20260322: questo da riportare in ogni indirizzo trovato... anche sotto su cc e poi su bcc..
     		lnv_smtp.message.addcc(ls_array_mail[i])
+			ls_cc_validi += ls_array_mail[i] + ";"   //20261203 per la DLL MailKit
 		else
 			messagebox("Attenzione!", "CC "+ls_errormsg)
 	  end if
@@ -1292,6 +1301,7 @@ if messagebox("Attenzione!", ls_mittente+ " invierà la mail e i suoi allegati a
 		if pos(ls_gia_presente, "info@silverdreams.it") = 0 then
 			if f_validemail("info@silverdreams.it", ls_errormsg) then
 				lnv_smtp.message.addbcc("info@silverdreams.it")
+				ls_ccn_dll = "info@silverdreams.it"   //20261203 anche alla DLL MailKit
 			else
 				messagebox("Attenzione!", "La copia nascosta a info@silverdreams.it NON e' stata aggiunta: "+ls_errormsg)
 			end if
@@ -1327,18 +1337,44 @@ if messagebox("Attenzione!", ls_mittente+ " invierà la mail e i suoi allegati a
 		if directoryexists("c:\nita\log") = false then CreateDirectory("c:\nita\log")
 		ls_logfile = "c:\nita\log\smtp_log.txt"
 		lnv_smtp.LogFile(ls_logfile, TRUE)            // TRUE = append, FALSE = overwrite
+		ls_log_dll = "c:\nita\log\mailkit_log.txt"    //20261203 log della DLL (senza password)
 	end if
 
-	li_rc = lnv_smtp.Send()
-	
+	//20261203 DLL MailKit (SultakMail.dll accanto a nita.exe), vedi of_invia_mailkit:
+	//- porta 465 (SSL implicito): lo SMTPClient di PB non la fa ("SSL is not supported"), si va diretti con la DLL;
+	//- altre porte: prima lo SMTPClient di PB, se fallisce si riprova con la DLL (ripiego).
+	//Alla DLL passano anche la copia nascosta (solo Silver Dreams, MAI in PEC) e rispondi_a (metodo InviaCompleto, SultakMail 1.1.0).
+	if right(ls_dest_validi, 1) = ";" then ls_dest_validi = left(ls_dest_validi, len(ls_dest_validi) - 1)
+	if right(ls_cc_validi, 1) = ";" then ls_cc_validi = left(ls_cc_validi, len(ls_cc_validi) - 1)
+	if lui_port = 465 then
+		ls_esito_dll = of_invia_mailkit(ls_server, lui_port, "SSL", ls_uid, ls_pwd, ls_mittente, ls_mittente, ls_dest_validi, ls_cc_validi, is_mail.s_oggetto, ls_testo_semplice, ls_html_dll, ls_allegati, ls_log_dll, ls_ccn_dll, ls_reply)
+		if ls_esito_dll = "OK" then li_rc = 1 else li_rc = -1
+		ls_via = " (porta 465, con MailKit)"
+	else
+		li_rc = lnv_smtp.Send()
+		if li_rc <> 1 then
+			ls_err_pb = string(li_rc)
+			ls_esito_dll = of_invia_mailkit(ls_server, lui_port, "AUTO", ls_uid, ls_pwd, ls_mittente, ls_mittente, ls_dest_validi, ls_cc_validi, is_mail.s_oggetto, ls_testo_semplice, ls_html_dll, ls_allegati, ls_log_dll, ls_ccn_dll, ls_reply)
+			if ls_esito_dll = "OK" then
+				li_rc = 1
+				ls_via = " (con MailKit: PowerBuilder aveva dato errore " + ls_err_pb + ")"
+			end if
+		end if
+	end if
+
 	IF li_rc = 1 THEN
-	    MessageBox("OK", "Inviata!")
+	    MessageBox("OK", "Inviata!" + ls_via)
 		 if pos(is_mail.s_tipo_ae, "TD")>0 then  //è una fattura 20251007 prima era uguale più o meno cambia poco
-			 
+
 			f_salva_invio(is_mail.l_id_doc, ls_allegati)
 		END IF
 	ELSE
-	    MessageBox("Errore", "Cod: " + String(li_rc) , StopSign!)
+		if lui_port = 465 then
+			MessageBox("Errore", "La mail NON e' stata inviata (porta 465, MailKit):~r~n" + ls_esito_dll, StopSign!)
+		else
+			MessageBox("Errore", "La mail NON e' stata inviata.~r~n~r~nPowerBuilder: codice " + ls_err_pb + &
+				"~r~nMailKit: " + ls_esito_dll, StopSign!)
+		end if
 	END IF
 	DESTROY lnv_smtp
 end if
@@ -1452,6 +1488,70 @@ end if
 
 
 end subroutine
+
+public function string of_invia_mailkit (string as_host, long al_porta, string as_sicurezza, string as_utente, string as_password, string as_mittente, string as_nome_mittente, string as_destinatari, string as_cc, string as_oggetto, string as_testo, string as_html, string as_allegati, string as_file_log, string as_ccn, string as_rispondi_a);//20261203 invio con la DLL .NET SultakMail.dll (MailKit), la stessa di Sultak, accanto a nita.exe,
+//caricata con DotNetAssembly: serve per la porta 465 (SSL implicito), che lo SMTPClient nativo non fa,
+//e come ripiego quando lo SMTPClient fallisce. Ritorna "OK" se la mail e' partita, altrimenti il motivo (mai la password).
+//Sorgenti della DLL: C:\dati\claude\sultak_mail. Sicurezza: SSL, STARTTLS, AUTO (465 -> SSL, altrimenti STARTTLS se offerto), NONE.
+DotNetAssembly lnv_ass
+DotNetObject lnv_mail
+string ls_path, ls_cartella, ls_dll, ls_esito
+long ll_rc, ll_pos, ll_last
+
+//cartella dell exe in esecuzione; dall IDE l exe e' PowerBuilder (PB250.exe): allora C:\dati\64_NITA2
+ls_path = fill("*", 256)
+GetModuleFileNameA(0, ls_path, 256)
+ls_path = trim(ls_path)
+ll_last = 0
+ll_pos = pos(ls_path, "\")
+do while ll_pos > 0
+	ll_last = ll_pos
+	ll_pos = pos(ls_path, "\", ll_pos + 1)
+loop
+if ll_last <= 0 then
+	ls_cartella = "C:\dati\64_NITA2"
+elseif left(upper(mid(ls_path, ll_last + 1)), 2) = "PB" then
+	ls_cartella = "C:\dati\64_NITA2"
+else
+	ls_cartella = left(ls_path, ll_last - 1)
+end if
+
+ls_dll = ls_cartella + "\SultakMail.dll"
+if not FileExists(ls_dll) then return "manca " + ls_dll
+lnv_ass = create DotNetAssembly
+ll_rc = lnv_ass.LoadWithDotNetFramework(ls_dll)
+if ll_rc <> 1 then
+	ls_esito = "SultakMail.dll non caricata, codice " + string(ll_rc)
+	if not isnull(lnv_ass.ErrorText) then ls_esito += ": " + lnv_ass.ErrorText
+	destroy lnv_ass
+	return ls_esito
+end if
+lnv_mail = create DotNetObject
+ll_rc = lnv_ass.CreateInstance("SultakMail.Mailer", lnv_mail)
+if ll_rc <> 1 then
+	ls_esito = "SultakMail.Mailer non creato, codice " + string(ll_rc)
+	if not isnull(lnv_ass.ErrorText) then ls_esito += ": " + lnv_ass.ErrorText
+	destroy lnv_mail
+	destroy lnv_ass
+	return ls_esito
+end if
+if isnull(as_utente) then as_utente = ""
+if isnull(as_password) then as_password = ""
+if isnull(as_cc) then as_cc = ""
+if isnull(as_oggetto) then as_oggetto = ""
+if isnull(as_testo) then as_testo = ""
+if isnull(as_html) then as_html = ""
+if isnull(as_allegati) then as_allegati = ""
+if isnull(as_file_log) then as_file_log = ""
+if isnull(as_ccn) then as_ccn = ""
+if isnull(as_rispondi_a) then as_rispondi_a = ""
+//20261203 InviaCompleto (SultakMail 1.1.0): come Invia + copia nascosta e rispondi a
+ls_esito = lnv_mail.InviaCompleto(as_host, al_porta, as_sicurezza, as_utente, as_password, as_mittente, as_nome_mittente, as_destinatari, as_cc, as_oggetto, as_testo, as_html, as_allegati, as_file_log, as_ccn, as_rispondi_a)
+if isnull(ls_esito) or ls_esito = "" then ls_esito = "nessuna risposta da SultakMail.dll"
+destroy lnv_mail
+destroy lnv_ass
+return ls_esito
+end function
 
 on uo_mail.create
 call super::create

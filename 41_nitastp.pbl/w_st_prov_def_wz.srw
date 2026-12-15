@@ -2193,6 +2193,9 @@ if isnull(ls_indirizzo_e_mail) or ls_indirizzo_e_mail<=" " then
 end if
 
 ls_nome_file=f_crea_fat_e(il_id_doc)
+//20261215 file non creato o fermato dal controllo (f_controlla_fat_e): niente mail
+if isnull(ls_nome_file) then return
+if ls_nome_file="" then return
 ls_oggetto=ls_nome_file
 ls_testo=""  //o firma dell'azienda vedi poi
 	

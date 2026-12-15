@@ -15,7 +15,7 @@ pbdom_bldr = Create PBDOM_Builder
 //long ll_id_reg_pd, ll_id_reg_pd_old=0, ll_id_ana, ll_id_ana_OLD=0
 //integer li_pos, i, li_pos_1, li_pos_2, a
 //date ldt_data
-decimal{6} ldc_prezzo_unitario[]
+decimal{8} ldc_prezzo_unitario[] //20261215 8 decimali (PrezzoUnitario FE, come 64_2025)
 decimal{4} ldc_cambio,ldc_sconto_fin_incondizionato
 decimal{6} ldc_prezzo_metallo[]
 decimal{2} ldc_imp, ldc_iva, ldc_aliq, ldc_detraibile, ldc_capitale_sociale, ldc_imp_tot_documento, ldc_orafo_titolo, ldc_spese_bollo, ldc_qta_beni[], ldc_prezzo_totale[]
@@ -501,7 +501,7 @@ for i= 1 to li_righe
 		//fine controllo
 		if ldc_prezzo_totale[h]>0 and ldc_qta_beni[h]>0  then
 			ldc_prezzo_unitario[h]=ldc_prezzo_totale[h]/ldc_qta_beni[h]
-			ls_prezzo_unitario[h]=string(ldc_prezzo_unitario[h], "#0.000000") //f_cambia_virgola_in_punto(string(ds_riga_doc.getitemdecimal(i, "pr_man"), "#0.00"))
+			ls_prezzo_unitario[h]=string(ldc_prezzo_unitario[h], "#0.00000000") //20261215 8 decimali //f_cambia_virgola_in_punto(string(ds_riga_doc.getitemdecimal(i, "pr_man"), "#0.00"))
 		else
 			messagebox("Attenzione!", "Importo riga o quantita dei beni (grammi o pezzi) non valorizzato") 
 			return ""
@@ -1343,6 +1343,9 @@ li_FileNum = FileOpen(ls_file_ok, streamMode!, Write!, LockWrite!, Replace!, Enc
 li_test=FileWriteEx(li_FileNum, lblb_UTF8)
 fileclose(li_FileNum)
 destroy pbdom_bldr
+//20261215 controllo del file prima dell invio: schema ufficiale e conti dello SdI (f_controlla_fat_e).
+//Con errori chiede se preparare lo stesso la mail; con No il file resta su disco ma non si prepara l invio.
+if f_controlla_fat_e(ls_file_ok, al_id_doc, true) = 0 then return ""
 //PER ORA LO COMMENTO, PERCHé L'INVIO LO SI FA DALLA MAIL, QUINDI DALLA W_ST_PROV_DEF_WZ
 //ldt_data_ora=datetime(today(), now())
 //insert into dba.fe_invio (id_invio_fe, data_ora_invio, id_documento)
