@@ -4,11 +4,11 @@ CMP:0,0,0,3,0,0,1
 COM:FREE
 DES:GESTIONALE ORAFO
 CPY:CLOSED SOURCE
-PRD:Nitatron
-PVS:1.5.5.0
-PVN:0,9,0,1
-FVS:1.5.5.0
-FVN:0,9,0,1
+PRD:Nitatron64
+PVS:1.9.9.0
+PVN:1,9,9,0
+FVS:1.9.9.0
+FVN:1,9,9,0
 MAN:0,asInvoker,0,0,0,0,0,0,,0,0,,0,,,,SHA256,http://timestamp.digicert.com,
 PBD:01_nita.pbl,,1
 PBD:02_ag.pbl,,1

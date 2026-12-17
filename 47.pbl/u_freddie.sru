@@ -125,8 +125,8 @@ if isValid(w_app_frame) then
    u_freddie.istr_database.name + " - " + u_freddie.istr_application.az_descr
 	if not IsNull (ls_utente) then
 	
-		ls_nome_programma="NITATRON 1.0"
-		w_app_frame.title = "NITATRON 1.0 - Software Freeware" 
+		ls_nome_programma="NITATRON64 1.9"
+		w_app_frame.title = "NITATRON64 1.9 - Software Freeware" 
 		
 		
 	end if
