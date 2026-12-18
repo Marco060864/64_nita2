@@ -971,7 +971,12 @@ if trim(sle_cerca.text) = "" then
     return
 end if
 
-if len(trim(sle_cerca.text)) < 3 then return
+// 20261218 sotto i 3 caratteri avvisa invece di non fare niente
+if len(trim(sle_cerca.text)) < 3 then
+	MessageBox("Ricerca", "Scrivere almeno 3 caratteri per cercare nel menu.", Information!)
+	sle_cerca.SetFocus()
+	return
+end if
 ls_filtro=sle_cerca.text
 ls_filtro='%'+ ls_filtro + '%'
 
