@@ -1,6 +1,10 @@
 ﻿forward
 global type w_st_prov_def_wz from window
 end type
+type cb_controlla_xml_fe from commandbutton within w_st_prov_def_wz
+end type
+type cb_vedi_fattura_fe from commandbutton within w_st_prov_def_wz
+end type
 type pb_1 from picturebutton within w_st_prov_def_wz
 end type
 type pb_excel from picturebutton within w_st_prov_def_wz
@@ -88,6 +92,8 @@ boolean controlmenu = true
 windowtype windowtype = response!
 long backcolor = 80269524
 string icon = "AppIcon!"
+cb_controlla_xml_fe cb_controlla_xml_fe
+cb_vedi_fattura_fe cb_vedi_fattura_fe
 pb_1 pb_1
 pb_excel pb_excel
 dw_3 dw_3
@@ -154,6 +160,7 @@ public subroutine wf_allega_file_doc ()
 public subroutine wf_new_invia_mail ()
 public subroutine wf_mailsend (string as_tipo_mail)
 public subroutine wf_stampa_pdf (integer ai_ordinamento)
+public function string wf_file_xml_fe ()
 end prototypes
 
 public function integer wf_get_printer_info ();
@@ -1396,7 +1403,34 @@ else
 end if
 end subroutine
 
+public function string wf_file_xml_fe ();//20261221 file XML della fattura elettronica fra gli allegati della mail (dw_1, colonna allegati, separati da ;).
+//Dopo F.E. c'e' il file appena creato da f_crea_fat_e. Ritorna il primo .xml o .xml.p7m che esiste, "" se non c'e'.
+string ls_allegati, ls_file
+long ll_p
+
+if dw_1.rowcount() < 1 then return ""
+dw_1.accepttext()
+ls_allegati = dw_1.getitemstring(1, "allegati")
+if isnull(ls_allegati) then return ""
+do while ls_allegati <> ""
+	ll_p = pos(ls_allegati, ";")
+	if ll_p > 0 then
+		ls_file = trim(left(ls_allegati, ll_p - 1))
+		ls_allegati = mid(ls_allegati, ll_p + 1)
+	else
+		ls_file = trim(ls_allegati)
+		ls_allegati = ""
+	end if
+	if lower(right(ls_file, 4)) = ".xml" or lower(right(ls_file, 8)) = ".xml.p7m" then
+		if FileExists(ls_file) then return ls_file
+	end if
+loop
+return ""
+end function
+
 on w_st_prov_def_wz.create
+this.cb_controlla_xml_fe=create cb_controlla_xml_fe
+this.cb_vedi_fattura_fe=create cb_vedi_fattura_fe
 this.pb_1=create pb_1
 this.pb_excel=create pb_excel
 this.dw_3=create dw_3
@@ -1434,7 +1468,9 @@ this.gb_1=create gb_1
 this.dw_1=create dw_1
 this.cbx_galvanica=create cbx_galvanica
 this.gb_provdef=create gb_provdef
-this.Control[]={this.pb_1,&
+this.Control[]={this.cb_controlla_xml_fe,&
+this.cb_vedi_fattura_fe,&
+this.pb_1,&
 this.pb_excel,&
 this.dw_3,&
 this.st_3,&
@@ -1474,6 +1510,8 @@ this.gb_provdef}
 end on
 
 on w_st_prov_def_wz.destroy
+destroy(this.cb_controlla_xml_fe)
+destroy(this.cb_vedi_fattura_fe)
 destroy(this.pb_1)
 destroy(this.pb_excel)
 destroy(this.dw_3)
@@ -2092,7 +2130,7 @@ end event
 
 type cb_mail_old from commandbutton within w_st_prov_def_wz
 integer x = 69
-integer y = 1256
+integer y = 1208
 integer width = 270
 integer height = 80
 integer taborder = 30
@@ -2112,9 +2150,9 @@ close(parent)
 end event
 
 type cb_new_pec from commandbutton within w_st_prov_def_wz
-integer x = 1637
+integer x = 1623
 integer y = 768
-integer width = 270
+integer width = 279
 integer height = 80
 integer taborder = 60
 integer textsize = -8
@@ -2132,9 +2170,9 @@ close(parent)
 end event
 
 type cb_mail_new from commandbutton within w_st_prov_def_wz
-integer x = 1632
+integer x = 1623
 integer y = 680
-integer width = 270
+integer width = 279
 integer height = 80
 integer taborder = 50
 boolean bringtotop = true
@@ -2251,9 +2289,9 @@ event retrievestart;call super::retrievestart;return 2
 end event
 
 type cb_1 from commandbutton within w_st_prov_def_wz
-integer x = 1637
+integer x = 1623
 integer y = 864
-integer width = 270
+integer width = 279
 integer height = 76
 integer taborder = 50
 integer textsize = -8
@@ -2891,7 +2929,7 @@ end type
 
 type cb_old_pec from commandbutton within w_st_prov_def_wz
 integer x = 69
-integer y = 1364
+integer y = 1284
 integer width = 270
 integer height = 80
 integer taborder = 40
@@ -2972,7 +3010,7 @@ type dw_1 from udw_base within w_st_prov_def_wz
 integer x = 23
 integer y = 656
 integer width = 1911
-integer height = 908
+integer height = 952
 integer taborder = 20
 string dataobject = "d_posta_ex"
 boolean vscrollbar = false
@@ -3054,4 +3092,69 @@ fontfamily fontfamily = swiss!
 string facename = "Arial"
 long backcolor = 79741120
 end type
+
+type cb_controlla_xml_fe from commandbutton within w_st_prov_def_wz
+integer x = 1623
+integer y = 960
+integer width = 279
+integer height = 80
+integer taborder = 101
+boolean bringtotop = true
+integer textsize = -8
+integer weight = 400
+fontcharset fontcharset = ansi!
+fontpitch fontpitch = variable!
+fontfamily fontfamily = swiss!
+string facename = "Arial"
+string text = "Contr. XML"
+end type
+
+event clicked;//20261221 controllo del file XML della fattura elettronica (come Controlla XML di w_vedi_xml).
+//Prende l XML allegato alla mail (dopo F.E.); se non c'e' lo chiede.
+string ls_path, ls_file
+integer li_ret
+long ll_id_doc
+
+ls_path = wf_file_xml_fe()
+if ls_path <> "" then
+	ll_id_doc = il_id_doc
+else
+	ll_id_doc = 0
+	ls_path = "C:\nita\fat_elettronica\"
+	li_ret = GetFileOpenName("Fattura elettronica da controllare", ls_path, ls_file, "xml", "File XML (*.xml),*.xml,Tutti i file (*.*),*.*", "C:\nita\fat_elettronica")
+	if li_ret <> 1 then return
+end if
+if isnull(ll_id_doc) then ll_id_doc = 0
+SetPointer(HourGlass!)
+f_controlla_fat_e(ls_path, ll_id_doc, false)
+end event
+
+type cb_vedi_fattura_fe from commandbutton within w_st_prov_def_wz
+integer x = 1623
+integer y = 1052
+integer width = 279
+integer height = 80
+integer taborder = 102
+boolean bringtotop = true
+integer textsize = -8
+integer weight = 400
+fontcharset fontcharset = ansi!
+fontpitch fontpitch = variable!
+fontfamily fontfamily = swiss!
+string facename = "Arial"
+string text = "Vedi fattura"
+end type
+
+event clicked;//20261221 apre la fattura elettronica nel visualizzatore (f_vedi_fattura_fe, come Vedi fattura di w_vedi_xml).
+//Prende l XML allegato alla mail (dopo F.E.); se non c'e' lo chiede.
+string ls_path, ls_file
+integer li_ret
+
+ls_path = wf_file_xml_fe()
+if ls_path = "" then
+	li_ret = GetFileOpenName("Fattura elettronica da vedere", ls_path, ls_file, "xml", "Fatture elettroniche (*.xml;*.p7m),*.xml;*.p7m,Tutti i file (*.*),*.*", "C:\nita\fat_elettronica")
+	if li_ret <> 1 then return
+end if
+f_vedi_fattura_fe(ls_path)
+end event
 
