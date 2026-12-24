@@ -58,6 +58,7 @@ if u_freddie.dbconnect(true,ls_pwd) = 0 then
 	else
 		
 		u_freddie.openmenu()
+		f_verifica_licenza() //20261224 licenza e versione sul sito
 	end if
 else
 	halt close

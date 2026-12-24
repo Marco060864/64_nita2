@@ -109,7 +109,7 @@ FOR indice=1 TO fine
 	dw_corpo.SetItem(indice, "num_progressivo", ll_salva+indice)
 NEXT
 
-dw_corpo.update()
+sqlca.uf_salva(dw_corpo)
 
 
 
@@ -118,7 +118,7 @@ FOR indice=1 TO fine
 	dw_corpo.SetItem(indice, "num_progressivo", ll_max+indice)
 NEXT
 
-dw_corpo.update()
+sqlca.uf_salva(dw_corpo)
 
 
 

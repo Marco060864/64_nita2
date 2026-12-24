@@ -890,12 +890,12 @@ integer li_ret, righe, i
 
 	if isvalid(us_dati_partita.s_dw_aper_partita) then
 		
-		li_ret=us_dati_partita.s_dw_aper_partita.update()
+		li_ret=sqlca.uf_salva(us_dati_partita.s_dw_aper_partita)
 		if li_ret<> 1 then 
 			messagebox("Errore!", "Non salva orafo_aper_partita")
 			rollback;
 		else	
-			li_ret=us_dati_partita.s_dw_scar_partita.update()
+			li_ret=sqlca.uf_salva(us_dati_partita.s_dw_scar_partita)
 			if li_ret<> 1 then 
 				messagebox("Errore!", "non salva orafo_scar_partita")
 				rollback;

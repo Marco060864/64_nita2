@@ -508,7 +508,7 @@ If ll_ret = 1 Then
 		end if
 		
 		idw_target.DeleteRow(1)	
-		ll_ret = idw_target.Update()
+		ll_ret = sqlca.uf_salva(idw_target)
 		If ll_ret = -1 Then
 			MessageBox("", "La cancellazione del Sogg.comm. " + ls_codice + " non è andata a buon fine")
 		End If

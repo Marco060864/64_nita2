@@ -136,7 +136,7 @@ FontFamily FontFamily=Swiss!
 FontPitch FontPitch=Variable!
 end type
 
-event clicked;dw_single.update()
+event clicked;sqlca.uf_salva(dw_single)
 end event
 
 type cb_2 from commandbutton within w_ins_rif_bil_cee_lt

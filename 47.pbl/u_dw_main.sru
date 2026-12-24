@@ -112,7 +112,23 @@ public function integer uf_autofind_col (string as_dwoname, string as_tabella, s
 public function integer uf_autofind_val (string as_dwoname, string as_tabella, string as_campo, string as_tiporic, string as_valric, string as_sql_add, integer ai_ncol, string as_dbcampi[], ref string as_valori[], string as_dwcol[])
 public function integer uf_setitem (long al_row, string as_column_name, any aa_value, boolean ab_regenerate)
 public function integer uf_reply_retrieve_dddw (string as_col_name)
+public function integer update ()
+public function integer update (boolean ab_accept)
+public function integer update (boolean ab_accept, boolean ab_reset)
 end prototypes
+
+public function integer update ();//20261224 in sola consultazione non salva e ritorna -1 (f_sola_consultazione)
+return this.update(true, true)
+end function
+
+public function integer update (boolean ab_accept);return this.update(ab_accept, true)
+end function
+
+public function integer update (boolean ab_accept, boolean ab_reset);if sqlca.ib_sola_consultazione then
+	if not sqlca.uf_scrittura_permessa(this.describe("DataWindow.Table.UpdateTable")) then return -1
+end if
+return super::update(ab_accept, ab_reset)
+end function
 
 event ue_init;
 

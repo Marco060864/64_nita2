@@ -735,7 +735,7 @@ if li_righe>0 then
 //		ld_quot=quotazione/ld_cambio_metallo*iDc_CAMBIO
 		ld_quot=quotazione/ld_cambio_metallo/iDc_CAMBIO
 		ds_quotazione.setitem(1, "quotazione", ld_quot)
-		li_ret=ds_quotazione.update()
+		li_ret=sqlca.uf_salva(ds_quotazione)
 			
 	   
 		 if li_ret<>1 then
@@ -1618,7 +1618,7 @@ if ll_riga_corrente > 0 then
 	
 	if isvalid(us_dati_partita.s_dw_aper_partita) then
 		
-		li_ret=us_dati_partita.s_dw_aper_partita.update()
+		li_ret=sqlca.uf_salva(us_dati_partita.s_dw_aper_partita)
 		if li_ret<> 1 then 
 			messagebox("Errore!", "Non salva orafo_aper_partita")
 			rollback;
@@ -1626,7 +1626,7 @@ if ll_riga_corrente > 0 then
 			
 			
 			
-			li_ret=us_dati_partita.s_dw_scar_partita.update()
+			li_ret=sqlca.uf_salva(us_dati_partita.s_dw_scar_partita)
 			if li_ret<> 1 then 
 				messagebox("Errore!", "non salva orafo_scar_partita")
 				rollback;
@@ -2548,7 +2548,7 @@ if ls_test='S' or ls_test='P' then
 				lds_righe_lung_peso.setitem(1, "id_lung_peso", ll_id_lung_peso)
 				lds_righe_lung_peso.setitem(1, "id_riga_documento", ll_id_riga)
 					lds_righe_lung_peso.setitem(1, "data_movimento", ldt_daytime) 
-				li_ret=lds_righe_lung_peso.update()
+				li_ret=sqlca.uf_salva(lds_righe_lung_peso)
 				if li_ret=1 then
 					commit;
 				else
@@ -2564,7 +2564,7 @@ if ls_test='S' or ls_test='P' then
 				lds_salva_lung_peso.setitem(1, "ultimo_aggiornamento", ldt_daytime)
 				ld_peso_unitario=round(idw_riga.getitemdecimal(i, "peso_unita"),2)
 				lds_salva_lung_peso.setitem(1, "peso_unitario", ld_peso_unitario)
-				li_ret=lds_salva_lung_peso.update()
+				li_ret=sqlca.uf_salva(lds_salva_lung_peso)
 				if li_ret=1 then
 					commit;
 				else
@@ -2589,7 +2589,7 @@ if ls_test='S' or ls_test='P' then
 			lds_salva_lung_peso.setitem(1, "id_articolo", ll_id_art)
 			lds_salva_lung_peso.setitem(1, "id_riga_documento", ll_id_riga)
 			lds_salva_lung_peso.setitem(1, "ultimo_aggiornamento", ldt_daytime)
-			li_ret=lds_salva_lung_peso.update()
+			li_ret=sqlca.uf_salva(lds_salva_lung_peso)
 			if li_ret=1 then
 				commit;
 			else
@@ -2603,7 +2603,7 @@ if ls_test='S' or ls_test='P' then
 				lds_righe_lung_peso.setitem(1, "id_lung_peso", ll_id_lung_peso)
 				lds_righe_lung_peso.setitem(1, "id_riga_documento", ll_id_riga)
 				lds_righe_lung_peso.setitem(1, "data_movimento", ldt_daytime) 
-				li_ret=lds_righe_lung_peso.update()
+				li_ret=sqlca.uf_salva(lds_righe_lung_peso)
 				if li_ret=1 then
 					commit;
 				else
@@ -2682,7 +2682,7 @@ if li_upper>0 then
 		li_riga_da_cancellare=lds_canc_righe.retrieve(il_id_riga_cancellata[i])
 		if li_riga_da_cancellare=1 then
 			lds_canc_righe.deleterow(1)
-			if lds_canc_righe.update()=1 then
+			if sqlca.uf_salva(lds_canc_righe)=1 then
 				commit;
 			else
 				rollback;
@@ -2714,7 +2714,7 @@ if li_upper>0 then
 				end if
 				lds_salva_lung_peso.setitem(1, "ultimo_aggiornamento", ld_daytime )
 				lds_salva_lung_peso.setitem(1, "id_riga_documento", ll_id_riga_da_riportare)
-				if lds_salva_lung_peso.update()=1 then
+				if sqlca.uf_salva(lds_salva_lung_peso)=1 then
 					commit;
 				else
 					rollback;
@@ -2730,7 +2730,7 @@ if li_upper>0 then
 				else
 					lds_salva_lung_peso.deleterow(1)
 				end if	
-				if lds_salva_lung_peso.update()=1 then
+				if sqlca.uf_salva(lds_salva_lung_peso)=1 then
 					commit;
 				else
 					rollback;
@@ -4317,7 +4317,7 @@ IF ls_barcode='S' then
 					wf_setta_FINO_CALO( i )
 				next
 				
-				if idw_riga.update()=1 then //salvo
+				if sqlca.uf_salva(idw_riga)=1 then //salvo
 					commit;
 					if pos(ls_azienda, "SILVER DRE")>0  then //per panna-art e c NON salvo in "produzione_2011"
 						//adesso lego la riga appena salvata alla bollettina (la prima riga è quella giusta)
@@ -4339,7 +4339,7 @@ IF ls_barcode='S' then
 						ds_prod_2011.setitem(ll_riga_inserita, "id_bollettina", s_bol.ll_id_doc[a])
 						ds_prod_2011.setitem(ll_riga_inserita, "id_doc_produzione", ll_id_riga)
 						//salvo
-						if ds_prod_2011.update()=1 then
+						if sqlca.uf_salva(ds_prod_2011)=1 then
 							commit;
 							//quindi posso chiudere la bollettina e farla diventare uno scarico
 							//"Quando si manda in galvanica o in qualsiasi altra lavorazione (smerigliatura, saldatura)
@@ -4941,7 +4941,7 @@ if  pos(ls_azienda, "SILVER DR")>0 then
 	end if
 end if
 destroy(ds_riga_bollettina)
-if idw_riga.update()=1 then //salvo
+if sqlca.uf_salva(idw_riga)=1 then //salvo
 	commit;
 	ll_id_riga=idw_riga.getitemnumber(ll_riga_inserita, "id_riga_documento")
 	//Lego la bollettina alla nuova riga produzione
@@ -5263,7 +5263,7 @@ if ll_id_riga>0 then
 	end if
 	ldt_data_ora=datetime(date(today()), now())
 	ds_estensione.setitem(ll_riga_TROVATA, "data_ora_modifica",ldt_data_ora)
-	li_ret=ds_estensione.update()
+	li_ret=sqlca.uf_salva(ds_estensione)
 	if li_ret=1 then
 		commit;
 	else
@@ -6567,7 +6567,7 @@ choose case string(dwo.name)
 	
 	ll_id_doc=getitemnumber(1, "id_documento")
 	if not isnull(ll_id_doc) then
-		li_ret=idw_riga.update()
+		li_ret=sqlca.uf_salva(idw_riga)
 		if li_ret=1 then
 			commit;
 			post wf_crea_datastore()
@@ -6580,7 +6580,7 @@ choose case string(dwo.name)
 case "documento_data_ora_creazione" 
 	ll_id_doc=getitemnumber(1, "id_documento")
 	if not isnull(ll_id_doc) then
-		li_ret=idw_riga.update()
+		li_ret=sqlca.uf_salva(idw_riga)
 		if li_ret=1 then
 			commit;
 			post wf_crea_datastore()
@@ -6695,7 +6695,7 @@ event dw_documento_ordine_ff::ue_deletestart;integer i, li_ret
 long ll_righe
 
 if isvalid(us_dati_partita.s_dw_aper_partita) then
-	li_ret=us_dati_partita.s_dw_scar_partita.update()
+	li_ret=sqlca.uf_salva(us_dati_partita.s_dw_scar_partita)
 	if li_ret<>1 then
 		messagebox("Errore!", "Scarico Partita non salvata!")
 		rollback;
@@ -6703,7 +6703,7 @@ if isvalid(us_dati_partita.s_dw_aper_partita) then
 	else
 		commit;
 	end if
-	li_ret=us_dati_partita.s_dw_aper_partita.update()
+	li_ret=sqlca.uf_salva(us_dati_partita.s_dw_aper_partita)
 	if li_ret<>1 then
 		messagebox("Errore!", "Apertura Partita non salvata!")
 		rollback;
@@ -7303,7 +7303,7 @@ if rowsinserted+rowsupdated+rowsdeleted+DeletedCount()+ModifiedCount()>0 then
 	wf_controlla_profilo()
 		
 	if	tab_1.tabpage_7.dw_salva_prezzo_in_listino.rowcount()>0 then
-		li_ret=tab_1.tabpage_7.dw_salva_prezzo_in_listino.update()
+		li_ret=sqlca.uf_salva(tab_1.tabpage_7.dw_salva_prezzo_in_listino)
 		if li_ret=1 then
 			commit;
 		else
@@ -7342,7 +7342,7 @@ if rowsinserted>0 and isvalid(ids_ord_cli_fo) then
 			ll_riga_ord_fo=getitemnumber(i, "id_riga_documento")
 			ids_ord_cli_fo.setitem(i, "id_riga_ord_fornitore", ll_riga_ord_fo)
 		next
-		if ids_ord_cli_fo.update()=1 then
+		if sqlca.uf_salva(ids_ord_cli_fo)=1 then
 			commit;
 			ids_ord_cli_fo.reset()
 		else
@@ -10237,7 +10237,7 @@ if text='&Duplica' then
 else
 	text='&Duplica'
 	
-	if idw_gen.update()<>1 then
+	if sqlca.uf_salva(idw_gen)<>1 then
 		messagebox("Ahi!", "Contattare supporto: AIUTOOOO!!!")
 		return
 	end if
@@ -11540,7 +11540,7 @@ if messagebox("Attenzione!", "Sei sicura di voler riportare i prezzi attuali ~r~
 	next
 
 	if	tab_1.tabpage_7.dw_salva_prezzo_in_listino.rowcount()>0 then
-		li_ret=tab_1.tabpage_7.dw_salva_prezzo_in_listino.update()
+		li_ret=sqlca.uf_salva(tab_1.tabpage_7.dw_salva_prezzo_in_listino)
 		if li_ret=1 then
 			commit;
 		else
@@ -11586,7 +11586,7 @@ if messagebox("Attenzione!", "Sei sicura di voler riportare TUTTI i prezzi attua
 	next
 
 	if	tab_1.tabpage_7.dw_salva_prezzo_in_listino.rowcount()>0 then
-		li_ret=tab_1.tabpage_7.dw_salva_prezzo_in_listino.update()
+		li_ret=sqlca.uf_salva(tab_1.tabpage_7.dw_salva_prezzo_in_listino)
 		if li_ret=1 then
 			commit;
 		else
@@ -12106,7 +12106,7 @@ if ll_riga>0 then
 			//ora propongo la qta giusta
 			idw_riga.setitem(ll_riga+1, "quantita", ldc_qta_giusta)
 		//occorre salvare la riga 
-		if idw_riga.update()=1 then
+		if sqlca.uf_salva(idw_riga)=1 then
 			commit;
 		else
 			rollback;

@@ -124,7 +124,7 @@ end type
 
 event clicked;integer li_ret
 
-li_ret=dw_1.update()
+li_ret=sqlca.uf_salva(dw_1)
 if li_ret=1 then
 	commit;
 else

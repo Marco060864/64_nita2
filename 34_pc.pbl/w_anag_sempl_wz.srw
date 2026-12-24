@@ -132,7 +132,7 @@ if dw_anag_sempl_ff.AcceptText() = 1 then
 	
 	
 	dw_anag_sempl_ff.SetTransObject(SQLCA)
-	if dw_anag_sempl_ff.Update( False, False) = 1 then
+	if sqlca.uf_salva(dw_anag_sempl_ff, False, False) = 1 then
 		
 		COMMIT USING SQLCA;
 		if SQLCA.SQLCode < 0 then 

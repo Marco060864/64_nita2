@@ -209,7 +209,7 @@ if (lc_cal_riep = 'S') then
 				lds.resetupdate()
 				li_rows = lds.RowsCopy(1, li_rows, Primary!, tab_1.tabpage_select.dw_1, 1, Primary!)	
 				li_rows = tab_1.tabpage_select.dw_1.rowcount()
-				li_rows = tab_1.tabpage_select.dw_1.update()
+				li_rows = sqlca.uf_salva(tab_1.tabpage_select.dw_1)
 				
 				if li_rows = 1 then
 					commit using SQLCA;

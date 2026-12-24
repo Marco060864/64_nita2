@@ -856,7 +856,7 @@ if li_ret>0 then
 	if ll_id_variazione>0 then
 	
 		if messagebox('Attenzione!','Confermi salvataggio dati?',Information!,YesNO!)=2 then return
-		if tab_1.tabpage_1.dw_selezione.Update()>0 then
+		if sqlca.uf_salva(tab_1.tabpage_1.dw_selezione)>0 then
 			commit;
 		else
 			messagebox("Errore", "Non salvato!")

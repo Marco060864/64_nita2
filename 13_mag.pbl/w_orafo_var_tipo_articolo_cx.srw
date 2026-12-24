@@ -2038,7 +2038,7 @@ If ll_ret = 1 Then
 		idw_target.DeleteRow(1)	
 	Next
 	idw_target.SetTransObject(SQLCA)
-	idw_target.Update()	
+	sqlca.uf_salva(idw_target)	
 End If
 end event
 
@@ -2117,7 +2117,7 @@ for i=1 to tab_distinta.tab_seleziona.dw_selezionati_lt.rowcount()
 		next
 		
 		if li_ret>0 then
-			if ds_duplica_classe.update()= 1 then
+			if sqlca.uf_salva(ds_duplica_classe)= 1 then
 				commit;
 			else
 				rollback;
@@ -2156,7 +2156,7 @@ for i=1 to tab_distinta.tab_seleziona.dw_selezionati_lt.rowcount()
 				ds_duplica_classe.setitem(a, "id_distinta", ll_id_dis)
 				ds_duplica_classe.setitemstatus(a, 0, primary!,newmodified!)
 			next
-			if ds_duplica_classe.update()= 1 then
+			if sqlca.uf_salva(ds_duplica_classe)= 1 then
 				commit;
 			else
 				rollback;
@@ -2173,7 +2173,7 @@ for i=1 to tab_distinta.tab_seleziona.dw_selezionati_lt.rowcount()
 	
 next
 
-tab_distinta.tab_seleziona.dw_1.post update()
+sqlca.post uf_salva(tab_distinta.tab_seleziona.dw_1)
 
 if isvalid(ds_duplica_classe) then destroy(ds_duplica_classe)
 

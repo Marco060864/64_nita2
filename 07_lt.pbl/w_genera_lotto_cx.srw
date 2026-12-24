@@ -287,7 +287,7 @@ end choose
 					
 			if ll_found > 0 and ll_id_riga_documento > 0 then 
 				ds_mov_lotto.setitem(ll_found, "id_riga_documento", ll_id_riga_documento)
-				ds_mov_lotto.update()
+				sqlca.uf_salva(ds_mov_lotto)
 			end if
 			
 		else
@@ -986,13 +986,13 @@ li_ync = MessageBox(idw_master.is_title, "Ci sono modifiche non salvate nella " 
 IF (li_ync=1) THEN
    if ((ds_lotto.ModifiedCount() + ds_lotto.DeletedCount()) > 0) then 
 	
-		ret=ds_lotto.update()
+		ret=sqlca.uf_salva(ds_lotto)
 		if ret=-1 then messagebox("Errore","ds_lotto non salvata",stopsign!,ok!)
 	
 	end if
    if ((ds_mov_lotto.ModifiedCount() + ds_mov_lotto.DeletedCount()) > 0) then 
 		
-		ret=ds_mov_lotto.update()
+		ret=sqlca.uf_salva(ds_mov_lotto)
 		if ret=-1 then messagebox("Errore","ds_mov_lotto non salvata",stopsign!,ok!)
 		
    end if
@@ -1224,11 +1224,11 @@ end if
 li_ync=messagebox("Attenzione","Salvare le ultime modifiche?",exclamation!,yesnocancel!)
 if li_ync=1 then
   if ((ds_lotto.ModifiedCount() + ds_lotto.DeletedCount()) > 0) then 
-	 ret=ds_lotto.update()
+	 ret=sqlca.uf_salva(ds_lotto)
 	 if ret=-1 then messagebox("Errore","ds_lotto non salvata",stopsign!,ok!)
   end if
   if ((ds_mov_lotto.ModifiedCount() + ds_mov_lotto.DeletedCount()) > 0) then 
-	  ret=ds_mov_lotto.update()
+	  ret=sqlca.uf_salva(ds_mov_lotto)
      if ret=-1 then messagebox("Errore","ds_mov_lotto non salvata",stopsign!,ok!)
   end if
   if ((tab_1.tabpage_1.dw_genera_lotto_ff.ModifiedCount() + tab_1.tabpage_1.dw_genera_lotto_ff.DeletedCount()) > 0) then 
@@ -1353,8 +1353,8 @@ if ll_riga>0 then
 	messagebox("Errore","Il lotto non può essere creato ~r~n non ci sono sufficienti articoli in magazzino",stopsign!,ok!)
 else
 	integer ll_ret 
-	ll_ret = ds_lotto.update()
-	ll_ret = ds_mov_lotto.update()
+	ll_ret = sqlca.uf_salva(ds_lotto)
+	ll_ret = sqlca.uf_salva(ds_mov_lotto)
 
 	parent.TriggerEvent("ue_update")
 

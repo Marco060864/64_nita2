@@ -75,7 +75,7 @@ ll_riga=ds_bil.rowcount()
 for i=1 to ll_riga
 	ds_bil.setitem(i,"id_bil_cee",0)
 next	
-ds_bil.update()
+sqlca.uf_salva(ds_bil)
 
 ll_num_righe=1
 if ll_riga>0 then

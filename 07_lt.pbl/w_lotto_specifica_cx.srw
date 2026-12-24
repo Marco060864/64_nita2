@@ -180,8 +180,8 @@ if  str = "yes" then
 	end if
 	
 	
-	ds_mov_lotto.update()
-	ds_riepilogo.update()
+	sqlca.uf_salva(ds_mov_lotto)
+	sqlca.uf_salva(ds_riepilogo)
 	tab_1.tabpage_1.dw_1.update()
 	tab_1.tabpage_1.dw_lotto_ff.deleterow(1)
 	tab_1.tabpage_1.dw_lotto_ff.update()
@@ -747,7 +747,7 @@ for i = 1 to ll_riga
 next
 
 if fatto then 
-	ll_ret=ds_riga_doc.update()
+	ll_ret=sqlca.uf_salva(ds_riga_doc)
 	messagebox('','fatto')
 end if
 

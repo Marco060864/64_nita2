@@ -1449,7 +1449,7 @@ if li_riga_scelta> 0 then
 			ds_lista_figlio.retrieve(ll_id_lista)
 				ds_lista_figlio.rowsmove(1, ds_lista_figlio.rowcount(), &
 												primary!, ds_lista_figlio, 1, delete!)
-				if ds_lista_figlio.update()=1 then
+				if sqlca.uf_salva(ds_lista_figlio)=1 then
 					commit;
 				else
 					rollback;
@@ -1474,7 +1474,7 @@ if li_riga_scelta> 0 then
 				
 			ds_lista.insertrow(1)
 			ds_lista.setitem(1, "codice", ls_codice_lista)
-			if ds_lista.update()=1 then
+			if sqlca.uf_salva(ds_lista)=1 then
 				commit;
 				select @@identity 
 				INTO :ll_id_lista
@@ -1500,7 +1500,7 @@ if li_riga_scelta> 0 then
 					ds_lista_figlio.object.data[i, c+1, i, c+1]=dw_3.object.data[i,c,i,c]
 				next
 			next
-			if ds_lista_figlio.update()=1 then
+			if sqlca.uf_salva(ds_lista_figlio)=1 then
 				commit;
 				messagebox("OK!", "Lista Salvata!")
 			else

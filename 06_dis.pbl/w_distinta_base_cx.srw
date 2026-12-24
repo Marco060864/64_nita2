@@ -173,7 +173,7 @@ articolo.setitem(1,"id_articolo",ll_null)
 articolo.setitem(1,"codice",cod_art)
 articolo.setitemstatus(1,0,Primary!,New!)
 
-articolo.update()
+sqlca.uf_salva(articolo)
 select id_articolo
 into :id_art
 from articolo
@@ -199,7 +199,7 @@ for i=1 to ll_row
 	unita_conf.setitem(i,"id_articolo",id_art)
 	unita_conf.setitemstatus(i,0,Primary!,New!)
 next
-unita_conf.update()
+sqlca.uf_salva(unita_conf)
 destroy(unita_conf_padre)
 destroy(unita_conf)
 return id_art
@@ -224,7 +224,7 @@ dis.setitem(1,"id_dis_base",id_dis_padre)
 dis.setitem(1,"id_articolo",id_articolo)
 dis.setitem(1,"codice",codice)
 dis.setitemstatus(1,0,Primary!,New!)
-dis.update()
+sqlca.uf_salva(dis)
 
 long ll_distinta
 select id_distinta
@@ -1522,7 +1522,7 @@ if li_righe=1 then
 		ds_crea_dis.setitem(1, "codice", ls_cod_art_figlio)
 	
 		
-		if ds_crea_dis.update()=1 then
+		if sqlca.uf_salva(ds_crea_dis)=1 then
 			commit;
 			ll_id_dis_variante=ds_crea_dis.getitemnumber(1, "id_distinta")
 			ds_crea_dis.dataobject='ds_duplica_r_distinta'
@@ -1534,7 +1534,7 @@ if li_righe=1 then
 					ds_crea_dis.setitem(i, "id_distinta", ll_id_dis_variante)
 					ds_crea_dis.setitem(i, "id_riga_distinta", li_null)
 				next
-					if ds_crea_dis.update()=1 then
+					if sqlca.uf_salva(ds_crea_dis)=1 then
 						commit;
 					else
 						rollback;

@@ -778,7 +778,7 @@ END IF
 		ds_intra1bis.setitem(i,"massa_netta",ls_massa_netta)
 		ds_intra1bis.setitem(i,"unita_sup",ls_unita_sup)
 		ds_intra1bis.setitem(i,"val_statistico",ls_val_statistico)	
-		ds_intra1bis.update()
+		sqlca.uf_salva(ds_intra1bis)
 	NEXT
 
  end if
@@ -886,7 +886,7 @@ string ls_mese_rif, ls_trim_rif, ls_stato_operatore, ls_segno, ls_natura_trans, 
 		ds_intra1ter.setitem(i,"anno_rif",ls_anno_rif)
 		ds_intra1ter.setitem(i,"ammontare",ls_ammontare)	
 		ds_intra1ter.setitem(i,"val_stat",ls_val_stat)		
-		ds_intra1ter.update()
+		sqlca.uf_salva(ds_intra1ter)
 	NEXT
 
  end if
@@ -2009,7 +2009,7 @@ end if
 		
 		
 		
-		ds_intra1bis.update()
+		sqlca.uf_salva(ds_intra1bis)
 	NEXT
 
  end if
@@ -2122,7 +2122,7 @@ string ls_mese_rif, ls_trim_rif, ls_stato_operatore, ls_segno, ls_natura_trans, 
 		ds_intra1ter.setitem(i,"anno_rif",ls_anno_rif)
 		ds_intra1ter.setitem(i,"ammontare",ls_ammontare)	
 		ds_intra1ter.setitem(i,"val_stat",ls_val_stat)		
-		ds_intra1ter.update()
+		sqlca.uf_salva(ds_intra1ter)
 	NEXT
 
  end if

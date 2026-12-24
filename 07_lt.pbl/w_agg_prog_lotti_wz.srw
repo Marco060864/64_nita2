@@ -648,7 +648,7 @@ If ll_ret = 1 Then
 		end if
 	Next
 	
-	ll_ret = idw_target.update()
+	ll_ret = sqlca.uf_salva(idw_target)
 	
 	if ll_ret = -1 then
 		messagebox("DBerror", "Non è stato possibile aggiornare i lotti.")

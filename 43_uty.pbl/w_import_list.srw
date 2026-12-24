@@ -39,7 +39,7 @@ ads_prz.reset()
 li_ret = ads_prz.retrieve(al_id_listino, al_id_articolo, al_id_variazione)
 if li_ret > 0 then
 	ads_prz.setitem(li_ret,"prezzo_prezzo",ad_prz)
-	ads_prz.update()
+	sqlca.uf_salva(ads_prz)
 	return 1
 end if
 

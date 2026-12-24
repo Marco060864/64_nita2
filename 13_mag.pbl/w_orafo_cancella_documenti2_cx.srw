@@ -315,7 +315,7 @@ FOR i= 1 to dw_selezionati_lt.rowcount()
 		li_num_righe_der=ds_riga_derivata.retrieve(ll_id_riga)
 		FOR e=1 to li_num_righe_der
 			ds_riga_derivata.setitem(e, "id_riga_doc_provenienza", ll_null)
-			if ds_riga_derivata.update()=1 then
+			if sqlca.uf_salva(ds_riga_derivata)=1 then
 				COMMIT;
 			ELSE
 				ROLLBACK;
@@ -327,7 +327,7 @@ FOR i= 1 to dw_selezionati_lt.rowcount()
 		
 	next
 	li_ret=0
-	if li_num_righe>0 then li_ret= ds_righe.update() 
+	if li_num_righe>0 then li_ret= sqlca.uf_salva(ds_righe) 
 		
 		sqlca.triggers_on_off('off');
 		update documento
@@ -434,7 +434,7 @@ for i= 1 to tab_distinta.tab_seleziona.dw_selezionati_lt.rowcount()
 	ds_doc.setitem(1, "documento_contabilizzato", "N")
 	
 	ds_doc.SetItemStatus(1, 0, Primary!, NewModified!)
-	if ds_doc.update()= 1 then
+	if sqlca.uf_salva(ds_doc)= 1 then
 		commit;
 		SELECT @@identity 
 		INTO :ll_new_id_doc
@@ -448,7 +448,7 @@ for i= 1 to tab_distinta.tab_seleziona.dw_selezionati_lt.rowcount()
 			ds_riga.setitem(a, "id_documento", ll_new_id_doc)
 			ds_riga.SetItemStatus(a, 0, Primary!, NewModified!)
 		next
-		if ds_riga.update()=1 then
+		if sqlca.uf_salva(ds_riga)=1 then
 		commit;
 		else
 			rollback;

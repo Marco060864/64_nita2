@@ -651,7 +651,7 @@ If ll_ret = 1 Then
 		idw_target.setitem(li_i, "peso_netto_scaricato", ld_peso_netto_iniziale)
 	Next
 	
-	ll_ret = idw_target.update()
+	ll_ret = sqlca.uf_salva(idw_target)
 	
 	if ll_ret = -1 then
 		messagebox("DBerror", "Non è stato possibile chiudere i lotti.")

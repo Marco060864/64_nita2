@@ -329,7 +329,7 @@ if is_inser='I' then
 	dw_1.RowsCopy(1, dw_1.rowcount(), Primary!, dw_single, 1, Primary!)	
 end if	
 
-dw_single.update()
+sqlca.uf_salva(dw_single)
 
 
 dw_1.retrieve()

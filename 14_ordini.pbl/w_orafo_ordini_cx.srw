@@ -2433,7 +2433,7 @@ end if
 li_ret=wf_controlla_singolo_ordine()
 
 if li_ret=0 then return
-if dw_righe_scelte.update()=1 then
+if sqlca.uf_salva(dw_righe_scelte)=1 then
 	commit;
 else
 	rollback;

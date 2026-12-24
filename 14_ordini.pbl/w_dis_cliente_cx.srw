@@ -242,7 +242,7 @@ if ll_row >0 then
 	
 
 
-		 li_conto=ds_salva.update()
+		 li_conto=sqlca.uf_salva(ds_salva)
 	 if li_conto= -1 then 
 		  messagebox('Attenzione!', 'Salvataggio non riuscito')
   	 else

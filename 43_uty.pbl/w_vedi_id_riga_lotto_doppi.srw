@@ -124,7 +124,7 @@ FontPitch FontPitch=Variable!
 end type
 
 event clicked;integer li_ret
-li_ret=dw_3.update()
+li_ret=sqlca.uf_salva(dw_3)
 if li_ret<>1 then 
 	messagebox("Errore", "Salvataggio non effettuato")
 else
@@ -197,7 +197,7 @@ FontPitch FontPitch=Variable!
 end type
 
 event clicked;integer li_ret
-li_ret=dw_3.update()
+li_ret=sqlca.uf_salva(dw_3)
 if li_ret<>1 then 
 	messagebox("Errore", "Salvataggio non effettuato")
 else
@@ -280,7 +280,7 @@ FontPitch FontPitch=Variable!
 end type
 
 event clicked;integer li_ret
-li_ret=dw_2.update()
+li_ret=sqlca.uf_salva(dw_2)
 if li_ret<>1 then 
 	messagebox("Errore", "Salvataggio non effettuato")
 else
@@ -316,7 +316,7 @@ FontPitch FontPitch=Variable!
 end type
 
 event clicked;integer li_ret
-li_ret=dw_1.update()
+li_ret=sqlca.uf_salva(dw_1)
 if li_ret<>1 then 
 	messagebox("Errore", "Salvataggio non effettuato")
 else

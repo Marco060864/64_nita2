@@ -1854,7 +1854,7 @@ if ll_dis_var>0 then
 		
 		if isvalid(ids_testa) then
 			integer ret	
-			ret=ids_testa.update(true,true)
+			ret=sqlca.uf_salva(ids_testa, true,true)
 			if ret= -1 then 
 				messagebox("Errore","Si è verificato un errore nel salvataggio della testa!")
 			else
@@ -2099,7 +2099,7 @@ if ll_id_art> 0 and not isnull(ll_id_art) then
 		ll_dis=dat.id_distinta
 		ids_righe.setitem(ll_righe,"riga_distinta_id_dis_var",ll_dis)
 		
-		ll_con=ids_righe.update(true,true)
+		ll_con=sqlca.uf_salva(ids_righe, true,true)
 		if ll_con= -1 then 
 			messagebox("Errore","Si è verificato un errore nel salvataggio della riga!")
 		else
@@ -2173,7 +2173,7 @@ if ll_id_art> 0 and not isnull(ll_id_art) then
 		ll_dis=dat.id_distinta
 		ids_righe.setitem(ll_righe,"riga_distinta_id_dis_var",ll_dis)
 		
-		ll_con=ids_righe.update(true,true)
+		ll_con=sqlca.uf_salva(ids_righe, true,true)
 		if ll_con= -1 then 
 			messagebox("Errore","Si è verificato un errore nel salvataggio della riga!")
 		else
@@ -2283,12 +2283,12 @@ if ll_dimensione>0 then
 			ll_righe=ids_righe.rowcount()
 			if ll_righe>0 then
 				ids_righe.deleterow(ll_righe)
-				ids_righe.update(true,true)
+				sqlca.uf_salva(ids_righe, true,true)
 			end if
 		case 'T'
 			ll_riga=ids_testa.rowcount()
 			ids_testa.deleterow(ll_riga)
-			ids_testa.update(true,true)
+			sqlca.uf_salva(ids_testa, true,true)
 			tv_variante.deleteitem(0)
 			
 			cb_4a.enabled=false
@@ -2306,7 +2306,7 @@ if ll_dimensione>0 then
 			ll_righe=ids_righe.rowcount()
 			if ll_righe>0 then
 				ids_righe.deleterow(ll_righe)
-				ids_righe.update(true,true)
+				sqlca.uf_salva(ids_righe, true,true)
 			end if
 			ls_app=ls_app2
 			ll_dimensione=upperbound(is_operazione)

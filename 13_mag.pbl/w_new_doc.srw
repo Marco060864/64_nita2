@@ -3149,7 +3149,7 @@ string ls_tipo, ls_ster1, ls_ster2, ls_des
 
 ll_id_doc=idw_gen.getitemnumber(1, "id_documento")
 if as_car_scar='C' then
-	li_ret=ids_lotti.Update()
+	li_ret=sqlca.uf_salva(ids_lotti)
 	if li_ret <>1 then messagebox("Errore", "Salvataggio lotto non effettuato")
 	
 	for i=1 to ids_lotti.RowCount()
@@ -3163,14 +3163,14 @@ if as_car_scar='C' then
 			ids_riga_doc_lotto.SetItem(ll_ret,"valore_scarico",0)
 		end if
 	next
-	li_ret=ids_riga_doc_lotto.Update()
+	li_ret=sqlca.uf_salva(ids_riga_doc_lotto)
 	if li_ret <>1 then messagebox("Errore", "Salvataggio collegamento lotto-riga_documento non effettuato")
 
 elseif (as_car_scar='S') or (as_car_scar='A')then
-	li_ret=ids_scar_lotto.Update()
+	li_ret=sqlca.uf_salva(ids_scar_lotto)
 	if li_ret <>1 then messagebox("Errore", "Salvataggio scarico lotto non effettuato")
 	
-		li_ret=ids_riga_doc_lotto.Update()
+		li_ret=sqlca.uf_salva(ids_riga_doc_lotto)
 		if li_ret <>1 then messagebox("Errore", "Salvataggio collegamento lotto-riga_documento non effettuato")
 	
 elseif (as_car_scar='R') then
@@ -3203,10 +3203,10 @@ elseif (as_car_scar='R') then
 			
 		end if
 	next
-	li_ret=ids_scar_lotto.Update()
+	li_ret=sqlca.uf_salva(ids_scar_lotto)
 	if li_ret <>1 then messagebox("Errore", "Salvataggio scarico lotto non effettuato")
 	
-	li_ret=ids_riga_doc_lotto.Update()
+	li_ret=sqlca.uf_salva(ids_riga_doc_lotto)
 	if li_ret <>1 then messagebox("Errore", "Salvataggio collegamento lotto-riga_documento non effettuato")
 end if
 
@@ -3260,7 +3260,7 @@ do while ll_riga_trovata>0
 		ll_riga_trovata=ads_anticipi.find("valore=0",ll_riga_trovata+ 1, ads_anticipi.rowcount())
 	end if
 loop
-i=ids_anticipi.update()
+i=sqlca.uf_salva(ids_anticipi)
 if i<>1 then messagebox("Errore", "Anticipi non salvati")
 
 end subroutine
@@ -4838,7 +4838,7 @@ if li_righe>0 then
 //		ld_quot=quotazione/ld_cambio_metallo*iDc_CAMBIO
 		ld_quot=quotazione/ld_cambio_metallo/iDc_CAMBIO
 		ds_quotazione.setitem(1, "quotazione", ld_quot)
-		li_ret=ds_quotazione.update()
+		li_ret=sqlca.uf_salva(ds_quotazione)
 			
 	   
 		 if li_ret<>1 then
@@ -5286,7 +5286,7 @@ if ll_riga_corrente > 0 then
 	
 	if isvalid(us_dati_partita.s_dw_aper_partita) then
 		
-		li_ret=us_dati_partita.s_dw_aper_partita.update()
+		li_ret=sqlca.uf_salva(us_dati_partita.s_dw_aper_partita)
 		if li_ret<> 1 then 
 			messagebox("Errore!", "Non salva orafo_aper_partita")
 			rollback;
@@ -5294,7 +5294,7 @@ if ll_riga_corrente > 0 then
 			
 			
 			
-			li_ret=us_dati_partita.s_dw_scar_partita.update()
+			li_ret=sqlca.uf_salva(us_dati_partita.s_dw_scar_partita)
 			if li_ret<> 1 then 
 				messagebox("Errore!", "non salva orafo_scar_partita")
 				rollback;
@@ -6193,7 +6193,7 @@ if ls_test='S' or ls_test='P' then
 				lds_righe_lung_peso.setitem(1, "id_lung_peso", ll_id_lung_peso)
 				lds_righe_lung_peso.setitem(1, "id_riga_documento", ll_id_riga)
 					lds_righe_lung_peso.setitem(1, "data_movimento", ldt_daytime) 
-				li_ret=lds_righe_lung_peso.update()
+				li_ret=sqlca.uf_salva(lds_righe_lung_peso)
 				if li_ret=1 then
 					commit;
 				else
@@ -6209,7 +6209,7 @@ if ls_test='S' or ls_test='P' then
 				lds_salva_lung_peso.setitem(1, "ultimo_aggiornamento", ldt_daytime)
 				ld_peso_unitario=round(idw_riga.getitemdecimal(i, "peso_unita"),2)
 				lds_salva_lung_peso.setitem(1, "peso_unitario", ld_peso_unitario)
-				li_ret=lds_salva_lung_peso.update()
+				li_ret=sqlca.uf_salva(lds_salva_lung_peso)
 				if li_ret=1 then
 					commit;
 				else
@@ -6234,7 +6234,7 @@ if ls_test='S' or ls_test='P' then
 			lds_salva_lung_peso.setitem(1, "id_articolo", ll_id_art)
 			lds_salva_lung_peso.setitem(1, "id_riga_documento", ll_id_riga)
 			lds_salva_lung_peso.setitem(1, "ultimo_aggiornamento", ldt_daytime)
-			li_ret=lds_salva_lung_peso.update()
+			li_ret=sqlca.uf_salva(lds_salva_lung_peso)
 			if li_ret=1 then
 				commit;
 			else
@@ -6248,7 +6248,7 @@ if ls_test='S' or ls_test='P' then
 				lds_righe_lung_peso.setitem(1, "id_lung_peso", ll_id_lung_peso)
 				lds_righe_lung_peso.setitem(1, "id_riga_documento", ll_id_riga)
 				lds_righe_lung_peso.setitem(1, "data_movimento", ldt_daytime) 
-				li_ret=lds_righe_lung_peso.update()
+				li_ret=sqlca.uf_salva(lds_righe_lung_peso)
 				if li_ret=1 then
 					commit;
 				else
@@ -6327,7 +6327,7 @@ if li_upper>0 then
 		li_riga_da_cancellare=lds_canc_righe.retrieve(il_id_riga_cancellata[i])
 		if li_riga_da_cancellare=1 then
 			lds_canc_righe.deleterow(1)
-			if lds_canc_righe.update()=1 then
+			if sqlca.uf_salva(lds_canc_righe)=1 then
 				commit;
 			else
 				rollback;
@@ -6359,7 +6359,7 @@ if li_upper>0 then
 				end if
 				lds_salva_lung_peso.setitem(1, "ultimo_aggiornamento", ld_daytime )
 				lds_salva_lung_peso.setitem(1, "id_riga_documento", ll_id_riga_da_riportare)
-				if lds_salva_lung_peso.update()=1 then
+				if sqlca.uf_salva(lds_salva_lung_peso)=1 then
 					commit;
 				else
 					rollback;
@@ -6375,7 +6375,7 @@ if li_upper>0 then
 				else
 					lds_salva_lung_peso.deleterow(1)
 				end if	
-				if lds_salva_lung_peso.update()=1 then
+				if sqlca.uf_salva(lds_salva_lung_peso)=1 then
 					commit;
 				else
 					rollback;
@@ -8014,7 +8014,7 @@ if ll_id_riga>0 then
 	end if
 	ldt_data_ora=datetime(date(today()), now())
 	ds_estensione.setitem(ll_riga_TROVATA, "data_ora_modifica",ldt_data_ora)
-	li_ret=ds_estensione.update()
+	li_ret=sqlca.uf_salva(ds_estensione)
 	if li_ret=1 then
 		commit;
 	else
@@ -8290,7 +8290,7 @@ FOR ll_row = ll_prima_riga to ll_nr_row
 next
 if ab_tutto_e_fornitore then destroy uo_lis_fo
 if tab_1.tabpage_7.dw_salva_prezzo_in_listino.rowcount() > 0 then
-	li_ret = tab_1.tabpage_7.dw_salva_prezzo_in_listino.update()
+	li_ret = sqlca.uf_salva(tab_1.tabpage_7.dw_salva_prezzo_in_listino)
 	if li_ret = 1 then
 		commit;
 	else
@@ -13313,7 +13313,7 @@ event ue_deletestart;integer i, li_ret
 long ll_righe
 
 if isvalid(us_dati_partita.s_dw_aper_partita) then
-	li_ret=us_dati_partita.s_dw_scar_partita.update()
+	li_ret=sqlca.uf_salva(us_dati_partita.s_dw_scar_partita)
 	if li_ret<>1 then
 		messagebox("Errore!", "Scarico Partita non salvata!")
 		rollback;
@@ -13321,7 +13321,7 @@ if isvalid(us_dati_partita.s_dw_aper_partita) then
 	else
 		commit;
 	end if
-	li_ret=us_dati_partita.s_dw_aper_partita.update()
+	li_ret=sqlca.uf_salva(us_dati_partita.s_dw_aper_partita)
 	if li_ret<>1 then
 		messagebox("Errore!", "Apertura Partita non salvata!")
 		rollback;
@@ -16808,7 +16808,7 @@ if rowsinserted+rowsupdated+rowsdeleted+DeletedCount()+ModifiedCount()>0 then
 	//01-04-2019 pesce d'aprile ... questa wf-controlla_profilo del 2016 veniva lanciata nl cb_stampa, ora non si stampano più i doc interessati quindi la richiamo da qui
 		
 	if	tab_1.tabpage_7.dw_salva_prezzo_in_listino.rowcount()>0 then
-		li_ret=tab_1.tabpage_7.dw_salva_prezzo_in_listino.update()
+		li_ret=sqlca.uf_salva(tab_1.tabpage_7.dw_salva_prezzo_in_listino)
 		if li_ret=1 then
 			commit;
 		else
@@ -16847,7 +16847,7 @@ if rowsinserted>0 and isvalid(ids_ord_cli_fo) then
 			ll_riga_ord_fo=getitemnumber(i, "id_riga_documento")
 			ids_ord_cli_fo.setitem(i, "id_riga_ord_fornitore", ll_riga_ord_fo)
 		next
-		if ids_ord_cli_fo.update()=1 then
+		if sqlca.uf_salva(ids_ord_cli_fo)=1 then
 			commit;
 			ids_ord_cli_fo.reset()
 		else

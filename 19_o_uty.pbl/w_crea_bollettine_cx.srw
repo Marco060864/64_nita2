@@ -884,7 +884,7 @@ if ll_id_prof_doc>0 then
 						ds_prod_2011.setitem(ll_riga_inserita, "id_bollettina", ll_id_bol)
 						ds_prod_2011.setitem(ll_riga_inserita, "id_doc_produzione", ll_id_riga_ordine)
 						//salvo
-						if ds_prod_2011.update()=1 then
+						if sqlca.uf_salva(ds_prod_2011)=1 then
 							commit;
 						else
 							rollback;

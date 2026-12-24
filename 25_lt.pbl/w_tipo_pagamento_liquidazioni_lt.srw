@@ -26,7 +26,7 @@ end event
 event closequery;integer li_righe
 li_righe=dw_1.modifiedcount()
 if li_righe>0 then
-	dw_1.update()
+	sqlca.uf_salva(dw_1)
 	if sqlca.sqlnrows>0 then
 	else
 		return 1

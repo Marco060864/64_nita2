@@ -1388,7 +1388,7 @@ If ll_ret = 1 Then
 		
 	NEXT
 	idw_target.settransobject(sqlca)
-	idw_target.update()
+	sqlca.uf_salva(idw_target)
 	
 	
 	long ll_id_documento, ll_id_sog_commerciale, cont
@@ -1448,7 +1448,7 @@ If ll_ret = 1 Then
 			for ll_count =  1 to ll_nr_row 
 				ids_cpt.DeleteRow(ll_nr_row - ll_count + 1)
 			next				
-			ids_cpt.update()
+			sqlca.uf_salva(ids_cpt)
 			ids_iva.reset()
 			ids_riga.reset()			
 			ids_riga.retrieve(ll_id_documento)
@@ -1496,7 +1496,7 @@ If ll_ret = 1 Then
 				ids_cpt.setitem(cont,"id_documento",ll_id_documento)
 			next
 			
-			ids_cpt.update()
+			sqlca.uf_salva(ids_cpt)
 		next
 	end if
 	

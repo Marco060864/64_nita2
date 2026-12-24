@@ -139,7 +139,7 @@ for i =1 to dw_1.rowcount()
 		ds_righe_distinta.setitemstatus(a, 0, primary!, newmodified!)
 	
 	next
-	li_ret=ds_righe_distinta.update()
+	li_ret=sqlca.uf_salva(ds_righe_distinta)
 	if li_ret=1 then 
 		commit;
 		dw_1.setitem(i, "OK", "S")

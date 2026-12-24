@@ -568,7 +568,7 @@ event clicked;if dw_single.rowcount()>0 then
 	  
 		LOOP
 		
-		ds_progressivi.update()
+		sqlca.uf_salva(ds_progressivi)
 		select count(id_azienda)
 		into :saldo
 		from riepilogo;

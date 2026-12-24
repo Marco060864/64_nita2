@@ -779,7 +779,7 @@ if ll_rows > 0 then
 					
 	if li_ret = 1 then
 				if isvalid(istr_par_record.s_dw_aper_partita) then
-					i=istr_par_record.s_dw_scar_partita.update()
+					i=sqlca.uf_salva(istr_par_record.s_dw_scar_partita)
 					if i<>1 then 
 						messagebox("Attenzione!", "Partite scarico collegate non salvate: operazione annullata")
 						if IsValid(ids_cd) then
@@ -788,7 +788,7 @@ if ll_rows > 0 then
 						CloseWithReturn(Parent, 0)
 					end if
 				
-					i=istr_par_record.s_dw_aper_partita.update()
+					i=sqlca.uf_salva(istr_par_record.s_dw_aper_partita)
 					if i<>1 then 
 						messagebox("Attenzione!", "Partite APERTURA collegate non salvate: operazione annullata")
 						if IsValid(ids_cd) then

@@ -193,7 +193,7 @@ if ll_rows > 0 then
 		
 		integer i
 				if isvalid(istr_par_record.s_dw_aper_partita) then
-					i=istr_par_record.s_dw_scar_partita.update()
+					i=sqlca.uf_salva(istr_par_record.s_dw_scar_partita)
 					if i<>1 then 
 						rollback using SQLCA;  //20261028 prima usciva senza rollback
 						messagebox("Attenzione!", "Partite scarico collegate non salvate: operazione annullata")
@@ -204,7 +204,7 @@ if ll_rows > 0 then
 						return
 					end if
 				
-					i=istr_par_record.s_dw_aper_partita.update()
+					i=sqlca.uf_salva(istr_par_record.s_dw_aper_partita)
 					if i<>1 then 
 						rollback using SQLCA;  //20261028 prima usciva senza rollback: restavano gli scarichi gia' cancellati
 						messagebox("Attenzione!", "Partite APERTURA collegate non salvate: operazione annullata")

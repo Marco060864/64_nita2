@@ -734,7 +734,7 @@ ll_righe_agg=ds_canc_scar_senza_righe.retrieve()
 if ll_righe_agg>0 then
 	if messagebox("Attenzione!", "Esistono scarichi senza righe. Cancellare?", stopsign! , yesno!)=1 then
 		ds_canc_scar_senza_righe.rowsmove(1, ll_righe_agg, primary!, ds_canc_scar_senza_righe, 1, delete!)
-		ll_righe_agg=ds_canc_scar_senza_righe.update()
+		ll_righe_agg=sqlca.uf_salva(ds_canc_scar_senza_righe)
 		if ll_righe_agg=1 then
 			commit;
 		else
@@ -756,7 +756,7 @@ if ll_righe_agg>0 then
 		ds_aper_senza_scar.setitem(ll_righe_annu, "orafo_aper_partita_val_scarico", 0)
 		ds_aper_senza_scar.setitem(ll_righe_annu, "orafo_aper_partita_stato", "A")
 	next
-	ll_righe_agg=ds_aper_senza_scar.update()
+	ll_righe_agg=sqlca.uf_salva(ds_aper_senza_scar)
 	if ll_righe_agg=1 then
 		commit;
 	else

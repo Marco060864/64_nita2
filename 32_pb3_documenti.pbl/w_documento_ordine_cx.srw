@@ -2521,7 +2521,7 @@ string ls_tipo, ls_ster1, ls_ster2, ls_des
 
 ll_id_doc=idw_gen.getitemnumber(1, "id_documento")
 if as_car_scar='C' then
-	li_ret=ids_lotti.Update()
+	li_ret=sqlca.uf_salva(ids_lotti)
 	if li_ret <>1 then messagebox("Errore", "Salvataggio lotto non effettuato")
 	
 	for i=1 to ids_lotti.RowCount()
@@ -2535,14 +2535,14 @@ if as_car_scar='C' then
 			ids_riga_doc_lotto.SetItem(ll_ret,"valore_scarico",0)
 		end if
 	next
-	li_ret=ids_riga_doc_lotto.Update()
+	li_ret=sqlca.uf_salva(ids_riga_doc_lotto)
 	if li_ret <>1 then messagebox("Errore", "Salvataggio collegamento lotto-riga_documento non effettuato")
 
 elseif (as_car_scar='S') or (as_car_scar='A')then
-	li_ret=ids_scar_lotto.Update()
+	li_ret=sqlca.uf_salva(ids_scar_lotto)
 	if li_ret <>1 then messagebox("Errore", "Salvataggio scarico lotto non effettuato")
 	
-		li_ret=ids_riga_doc_lotto.Update()
+		li_ret=sqlca.uf_salva(ids_riga_doc_lotto)
 		if li_ret <>1 then messagebox("Errore", "Salvataggio collegamento lotto-riga_documento non effettuato")
 	
 elseif (as_car_scar='R') then
@@ -2575,10 +2575,10 @@ elseif (as_car_scar='R') then
 			
 		end if
 	next
-	li_ret=ids_scar_lotto.Update()
+	li_ret=sqlca.uf_salva(ids_scar_lotto)
 	if li_ret <>1 then messagebox("Errore", "Salvataggio scarico lotto non effettuato")
 	
-	li_ret=ids_riga_doc_lotto.Update()
+	li_ret=sqlca.uf_salva(ids_riga_doc_lotto)
 	if li_ret <>1 then messagebox("Errore", "Salvataggio collegamento lotto-riga_documento non effettuato")
 end if
 
@@ -2651,7 +2651,7 @@ do while ll_riga_trovata>0
 		ll_riga_trovata=ads_anticipi.find("valore=0",ll_riga_trovata+ 1, ads_anticipi.rowcount())
 	end if
 loop
-i=ids_anticipi.update()
+i=sqlca.uf_salva(ids_anticipi)
 if i<>1 then messagebox("Errore", "Anticipi non salvati")
 
 end subroutine
@@ -5249,15 +5249,15 @@ If not(idw_gen.GetItemStatus(il_row,0,Primary!) = NewModified! OR idw_gen.GetIte
 
 						tab_1.tabpage_1.dw_documento_ordine_ff.reset()
 						if isvalid(ids_riga_doc_lotto) then
-							ids_riga_doc_lotto.update()
+							sqlca.uf_salva(ids_riga_doc_lotto)
 							destroy ids_riga_doc_lotto
 						end if
 						if isvalid(ids_scar_lotto) then 
-							ids_scar_lotto.update()
+							sqlca.uf_salva(ids_scar_lotto)
 							destroy ids_scar_lotto
 						end if							
 						if isvalid(ids_lotti) then 
-							ids_lotti.update()
+							sqlca.uf_salva(ids_lotti)
 							destroy ids_lotti
 						end if							
 					end if

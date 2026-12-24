@@ -475,7 +475,7 @@ if ll_id_var>0 then
 			ds_agg_prezzo.setitem(li_riga_trovata, "ultima_modifica", today())
 		end if
 	next
-	if ds_agg_prezzo.update()=1 then
+	if sqlca.uf_salva(ds_agg_prezzo)=1 then
 		commit;
 		messagebox("OK!", "Prezzi salvati correttamente!")
 	else
@@ -1120,7 +1120,7 @@ if ll_id_var>0 then
 			end if
 		END IF
 	next
-	if ds_agg_prezzo.update()=1 then
+	if sqlca.uf_salva(ds_agg_prezzo)=1 then
 		commit;
 		messagebox("OK!", "Prezzi salvati correttamente!")
 	else
@@ -1580,7 +1580,7 @@ for a= 1 to li_listini
 					ll_id_art=0
 					select a.id_articolo into :ll_id_art from dba.articolo a, unita_confezione u 
 					where a.id_articolo=u.id_articolo and u.id_unita_confezione=:ll_id_uc;
-					if ds_agg_prezzo.update()=1 then
+					if sqlca.uf_salva(ds_agg_prezzo)=1 then
 						commit;
 						//messagebox("OK!", "Prezzi salvati correttamente!")
 					else

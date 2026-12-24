@@ -73,7 +73,7 @@ end type
 
 event clicked;dw_1.AcceptText()
 dw_1.SetItem(1,"id_catalogo",il_id_catalogo)
-if dw_1.Update()>0 then
+if sqlca.uf_salva(dw_1)>0 then
 	commit;
 else
 	messagebox("Errore", "Catalogo non salvato!")

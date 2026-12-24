@@ -367,7 +367,7 @@ if not isnull(ll_id_art) then
 			ds_art.setitem(ll_row,"codice",as_codnew)
 			ds_art.setitem(ll_row,"note",as_desnew)			
 			ds_art.setitemstatus(ll_row, 0, primary!, new!)
-			ds_art.update()
+			sqlca.uf_salva(ds_art)
 		end if		  
 	end if
 end if

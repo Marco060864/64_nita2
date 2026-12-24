@@ -291,7 +291,7 @@ do while row > 0
 	row=dw_cerca_anticipo.getselectedrow(0)
 loop 
 
-ret=ids_anticipi.update() 
+ret=sqlca.uf_salva(ids_anticipi) 
 if ret=1 then
 	commit;
 else

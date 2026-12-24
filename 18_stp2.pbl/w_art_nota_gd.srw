@@ -823,7 +823,7 @@ for i=1 to ll_righe
 			end if
 			
 			
-			if ds_cerca_costi.update()=1 then
+			if sqlca.uf_salva(ds_cerca_costi)=1 then
 				commit;
 				
 				

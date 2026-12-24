@@ -242,7 +242,7 @@ for i =1 to row
 		row --
 	end if
 next
-dw_1.Update(true,false)
+sqlca.uf_salva(dw_1, true,false)
 end event
 
 type cb_1 from commandbutton within w_orafo_saldi_chiusura_sel_gd
@@ -278,7 +278,7 @@ for i =1 to dw_1.RowCount()
 		i --
 	end if
 next
-dw_1.Update(true,false)
+sqlca.uf_salva(dw_1, true,false)
 end event
 
 type dw_1 from datawindow within w_orafo_saldi_chiusura_sel_gd

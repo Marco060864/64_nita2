@@ -414,7 +414,7 @@ if dw_single.rowcount()>0 then
 		
 	
 		
-		li_ret=ds_progressivi.update()
+		li_ret=sqlca.uf_salva(ds_progressivi)
 		if li_ret<>1 then
 			messagebox("Errore","salvataggio non riuscito")
 		end if

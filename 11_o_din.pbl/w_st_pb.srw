@@ -1839,7 +1839,7 @@ vtextalign vtextalign = vcenter!
 end type
 
 event clicked;integer li_ret
-li_ret=tab_1.tabpage_2.dw_2.update()
+li_ret=sqlca.uf_salva(tab_1.tabpage_2.dw_2)
 if li_ret=1 then
 	li_ret=tab_1.tabpage_2.dw_3.update()
 	if li_ret=1 then

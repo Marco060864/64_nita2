@@ -223,7 +223,7 @@ for i= 1 to ll_righe
 				if ldc_galv>0 then ldc_costo=ldc_galv
 		end choose
 		ds_cerca_costi.setitem(a, "costo", ldc_costo)
-		if ds_cerca_costi.update()=1 then
+		if sqlca.uf_salva(ds_cerca_costi)=1 then
 			commit;
 		else
 			rollback;

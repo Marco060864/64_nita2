@@ -157,7 +157,8 @@ Loop
 Return ls_newstring
 end function
 
-public subroutine of_invia_mail (string as_cod_riga, string as_html, boolean ab_crea_log, boolean ab_debug);String  ls_server, ls_uid, ls_pwd, ls_invia_mail, ls_campo_mail, ls_testo, ls_7zip_path, ls_allegatiM_path
+public subroutine of_invia_mail (string as_cod_riga, string as_html, boolean ab_crea_log, boolean ab_debug);if f_sola_consultazione(true) then return //20261224 licenza
+String  ls_server, ls_uid, ls_pwd, ls_invia_mail, ls_campo_mail, ls_testo, ls_7zip_path, ls_allegatiM_path
 String ls_filename, ls_port, ls_encrypt, ls_errormsg,ls_destinatario, ls_rag_azienda
 Integer li_max, i, li_pos, a, b, li_pos_2, li_destinatari_selezionati,li_test
 Boolean lb_html, lb_Return
@@ -260,7 +261,7 @@ if messagebox("Attenzione!", ls_mittente+ " invierà la mail e i suoi allegati a
 	//ls_condominio=ds_dati_invio.getitemstring(ds_dati_invio.getrow(), "condominio")
 
 	ds_dati_invio.setitem(ll_riga_testa, "destinatario", is_mail.s_email_1)
-	if ds_dati_invio.update()= 1 then
+	if sqlca.uf_salva(ds_dati_invio)= 1 then
 		commit;
 		ll_id_invio=ds_dati_invio.getitemnumber(ll_riga_testa, "id_invio")
 		if ll_id_invio>0 then
@@ -328,7 +329,7 @@ if messagebox("Attenzione!", ls_mittente+ " invierà la mail e i suoi allegati a
 				end if
 				
 		
-			if ds_dati_invio.update()<>1 then
+			if sqlca.uf_salva(ds_dati_invio)<>1 then
 				MessageBox("Attenzione!", "Errore nel salvataggio del report 'RICEVUTA LISTA'. Contattare l'assistenza!")
 				rollback;
 			else
@@ -445,7 +446,7 @@ if messagebox("Attenzione!", ls_mittente+ " invierà la mail e i suoi allegati a
 				MessageBox("SendMail Error", gn_smtp.of_GetLastError())
 				ds_dati_invio.setitem(ll_riga_testa, "invio_ok", "N")
 			End If
-			if ds_dati_invio.update()<>1 then
+			if sqlca.uf_salva(ds_dati_invio)<>1 then
 				MessageBox("Attenzione!", "Errore nel salvataggio ESITO INVIO. Contattare l'assistenza!")
 				rollback;
 			else
@@ -748,7 +749,8 @@ destroy ds_unita_confezione_2016_2
 //
 end subroutine
 
-public subroutine of_send_mail (string as_cod_riga, string as_html, boolean ab_crea_log, boolean ab_debug);String  ls_server, ls_uid, ls_pwd, ls_invia_mail, ls_campo_mail,  ls_string_invio, ls_auth, ls_from_to, ls_allegati2
+public subroutine of_send_mail (string as_cod_riga, string as_html, boolean ab_crea_log, boolean ab_debug);if f_sola_consultazione(true) then return //20261224 licenza
+String  ls_server, ls_uid, ls_pwd, ls_invia_mail, ls_campo_mail,  ls_string_invio, ls_auth, ls_from_to, ls_allegati2
 String ls_filename, ls_port, ls_encrypt, ls_errormsg,ls_destinatario, ls_testo
 Integer li_max, i, li_pos, a, b, li_pos_2, li_destinatari_selezionati, li_FileNum
 Boolean lb_html, lb_Return, lb_esiste_file
@@ -849,7 +851,7 @@ if messagebox("Attenzione!", ls_mittente+ " invierà la mail e i suoi allegati a
 	//ls_condominio=ds_dati_invio.getitemstring(ds_dati_invio.getrow(), "condominio")
 
 	ds_dati_invio.setitem(ll_riga_testa, "destinatario", is_mail.s_email_1)
-	if ds_dati_invio.update()= 1 then
+	if sqlca.uf_salva(ds_dati_invio)= 1 then
 		commit;
 		ll_id_invio=ds_dati_invio.getitemnumber(ll_riga_testa, "id_invio")
 		if ll_id_invio>0 then
@@ -911,7 +913,7 @@ if messagebox("Attenzione!", ls_mittente+ " invierà la mail e i suoi allegati a
 				end if
 				
 		
-			if ds_dati_invio.update()<>1 then
+			if sqlca.uf_salva(ds_dati_invio)<>1 then
 				MessageBox("Attenzione!", "Errore nel salvataggio del report 'RICEVUTA LISTA'. Contattare l'assistenza!")
 				rollback;
 			else
@@ -1029,7 +1031,7 @@ if messagebox("Attenzione!", ls_mittente+ " invierà la mail e i suoi allegati a
 				MessageBox("SendMail Error", "Vedi file c:\nita\logmail.log")
 				ds_dati_invio.setitem(ll_riga_testa, "invio_ok", "N")
 			End If
-			if ds_dati_invio.update()<>1 then
+			if sqlca.uf_salva(ds_dati_invio)<>1 then
 				MessageBox("Attenzione!", "Errore nel salvataggio ESITO INVIO. Contattare l'assistenza!")
 				rollback;
 			else
@@ -1155,7 +1157,8 @@ else
 end if
 end function
 
-public subroutine of_new_mailsender (string as_cod_riga, string as_html, boolean ab_crea_log, boolean ab_debug);//202608 si invia con smtp di powerbuilder (ora ce l'ha)
+public subroutine of_new_mailsender (string as_cod_riga, string as_html, boolean ab_crea_log, boolean ab_debug);if f_sola_consultazione(true) then return //20261224 licenza
+//202608 si invia con smtp di powerbuilder (ora ce l'ha)
 string ls_logfile, ls_mittente, ls_server, ls_errormsg, ls_testo, ls_encrypt, ls_uid, ls_pwd, ls_auth, ls_allegati, ls_destinatari_mail, ls_reply, ls_array_mail[], ls_array_null[]
 string ls_cod_azienda, ls_gia_presente, ls_tmp_mail
 //20261203 per la DLL MailKit (porta 465 e ripiego quando lo SMTPClient di PB fallisce)

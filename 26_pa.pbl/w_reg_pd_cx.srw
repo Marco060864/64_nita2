@@ -8273,7 +8273,7 @@ ll_mov = tab_mov_contabile.tabpage_mov_contabile.dw_mov_contabile_gd.getitemnumb
 
 
 if isnull(ll_mov) then
-   UPDATE(dw_mov_contabile_gd)
+   sqlca.uf_salva(dw_mov_contabile_gd)
    
 	num = tab_mov_contabile.tabpage_mov_contabile.dw_mov_contabile_gd.getrow()
 	ll_mov = tab_mov_contabile.tabpage_mov_contabile.dw_mov_contabile_gd.getitemnumber(num, 'id_mov_contabile')

@@ -100,7 +100,7 @@ end type
 
 event clicked;
 dw_1.accepttext()
-if dw_1.update()=1 then
+if sqlca.uf_salva(dw_1)=1 then
 	commit;
 else
 	rollback;

@@ -1608,7 +1608,7 @@ IF li_current > 0 THEN
 			dw_new.deleterow(dw_new.getrow())   
 			                                        
 															 
-		   dw_new.update()                       
+		   sqlca.uf_salva(dw_new)                       
 		
 		CASE 3
 			return 1
@@ -1634,7 +1634,7 @@ FontPitch FontPitch=Variable!
 end type
 
 event clicked;dw_new.accepttext()
-dw_new.update()
+sqlca.uf_salva(dw_new)
 
 end event
 

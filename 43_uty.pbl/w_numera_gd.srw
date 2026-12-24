@@ -133,13 +133,13 @@ integer i
 for i=1 to dw_single.rowcount()
 	 dw_single.setitem(i,'num_prog',32000 - dw_single.getitemnumber(i,'num_prog')) 
 next
-dw_single.update()
+sqlca.uf_salva(dw_single)
 commit;
 
 for i=1 to dw_single.rowcount()
 	 dw_single.setitem(i,'num_prog',32000 - dw_single.getitemnumber(i,'num_prog')) 
 next
-dw_single.update()
+sqlca.uf_salva(dw_single)
 commit;
 is_ret='1'
 dw_single.retrieve(il_reg)

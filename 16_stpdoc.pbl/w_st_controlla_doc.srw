@@ -194,7 +194,7 @@ string facename = "Arial"
 string text = "Salva"
 end type
 
-event clicked;if dw_1.update() =1 then
+event clicked;if sqlca.uf_salva(dw_1) =1 then
 	commit;
 else
 	rollback;

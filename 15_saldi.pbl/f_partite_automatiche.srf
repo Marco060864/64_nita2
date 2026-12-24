@@ -74,7 +74,7 @@ if ls_test='S' or as_ges_partita='S' then
 					ds_par_automatiche.setitem(a, "id_riga_doc_carico", ll_id_riga_car)
 					ds_par_automatiche.setitem(a, "id_riga_doc_scarico", ll_id_riga_scar)
 					ds_par_automatiche.setitem(a, "qta_scaricata", ldc_qta_da_memorizzare)
-					if ds_par_automatiche.update()=1 then
+					if sqlca.uf_salva(ds_par_automatiche)=1 then
 						commit;
 					else
 						rollback;

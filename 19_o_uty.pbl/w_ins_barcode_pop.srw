@@ -201,7 +201,7 @@ ll_righe=ds_allinea.retrieve(ll_id_reg)
 for i=1 to ll_righe
 	ds_allinea.setitem(i, "num_progressivo", ll_prog_max+i)
 next
-if ds_allinea.update()=1 then
+if sqlca.uf_salva(ds_allinea)=1 then
 	commit;
 else
 	rollback;

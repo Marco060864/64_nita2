@@ -34,6 +34,7 @@ long				ll_row, ll_id_esercizio
 integer 			li_start_res
 uo_sp_trans 	ltrans_src, ltrans_dest
 
+if f_sola_consultazione(true) then return -1 //20261224 licenza
 ll_row = dw_esercizio_ff.GetRow()
 ll_id_esercizio = dw_esercizio_ff.GetItemNumber(ll_row,"id_esercizio")
 

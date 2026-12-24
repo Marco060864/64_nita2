@@ -485,11 +485,11 @@ end if
 li_ync=messagebox("Attenzione","Salvare le ultime modifiche?",exclamation!,yesnocancel!)
 if li_ync=1 then
   if ((ds_lotto.ModifiedCount() + ds_lotto.DeletedCount()) > 0) then 
-	 ret=ds_lotto.update()
+	 ret=sqlca.uf_salva(ds_lotto)
 	 if ret=-1 then messagebox("Errore","ds_lotto non salvata",stopsign!,ok!)
   end if
   if ((ds_mov_lotto.ModifiedCount() + ds_mov_lotto.DeletedCount()) > 0) then 
-	  ret=ds_mov_lotto.update()
+	  ret=sqlca.uf_salva(ds_mov_lotto)
      if ret=-1 then messagebox("Errore","ds_mov_lotto non salvata",stopsign!,ok!)
   end if
   if ((tab_1.tabpage_1.dw_1.ModifiedCount() + tab_1.tabpage_1.dw_1.DeletedCount()) > 0) then 

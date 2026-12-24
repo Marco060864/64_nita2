@@ -69,7 +69,7 @@ FontPitch FontPitch=Variable!
 end type
 
 event clicked;
-if dw_1.update()<>1 then
+if sqlca.uf_salva(dw_1)<>1 then
 	messagebox("W","Salvataggio non riuscito")
 end if
 end event

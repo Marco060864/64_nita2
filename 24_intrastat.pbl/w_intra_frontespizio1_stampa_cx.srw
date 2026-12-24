@@ -796,7 +796,7 @@ END IF
 		ds_intra2bis.setitem(i,"massa_netta",ls_massa_netta)
 		ds_intra2bis.setitem(i,"unita_supp",ls_unita_sup)
 		ds_intra2bis.setitem(i,"val_statistico",ls_val_statistico)	
-		ds_intra2bis.update()
+		sqlca.uf_salva(ds_intra2bis)
 	NEXT
 
  end if
@@ -920,7 +920,7 @@ string ls_mese_rif, ls_trim_rif, ls_stato_operatore, ls_segno, ls_natura_trans, 
 		ds_intra2ter.setitem(i,"ammontare",ls_ammontare)	
 		ds_intra2ter.setitem(i,"amm_valuta",ls_amm_val)			
 		ds_intra2ter.setitem(i,"val_stat",ls_val_stat)		
-		ds_intra2ter.update()
+		sqlca.uf_salva(ds_intra2ter)
 	NEXT
 
  end if
@@ -2129,7 +2129,7 @@ end if
 		ds_intra2bis.setitem(i,"massa_netta",ls_massa_netta)
 		ds_intra2bis.setitem(i,"unita_supp",ls_unita_sup)
 		ds_intra2bis.setitem(i,"val_statistico",ls_val_statistico)	
-		li_ret=ds_intra2bis.update()
+		li_ret=sqlca.uf_salva(ds_intra2bis)
 		if li_ret=1 then
 			commit;
 		else
@@ -2255,7 +2255,7 @@ string ls_mese_rif, ls_trim_rif, ls_stato_operatore, ls_segno, ls_natura_trans, 
 		ds_intra2ter.setitem(i,"ammontare",ls_ammontare)	
 		ds_intra2ter.setitem(i,"amm_valuta",ls_amm_val)			
 		ds_intra2ter.setitem(i,"val_stat",ls_val_stat)		
-		li_ret=ds_intra2ter.update()
+		li_ret=sqlca.uf_salva(ds_intra2ter)
 		if li_ret=1 then
 			commit;
 		else

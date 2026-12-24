@@ -122,9 +122,9 @@ end type
 event clicked;integer li_ret
 
 li_ret=tab_1.tabpage_1.dw_template.AcceptText()
-if li_ret>0 then tab_1.tabpage_1.dw_template.Update(true,true)
+if li_ret>0 then sqlca.uf_salva(tab_1.tabpage_1.dw_template, true,true)
 li_ret=tab_1.tabpage_2.dw_testo.AcceptText()
-if li_ret>0 then tab_1.tabpage_2.dw_testo.Update(true,true)		
+if li_ret>0 then sqlca.uf_salva(tab_1.tabpage_2.dw_testo, true,true)		
 close(parent)
 end event
 
@@ -166,7 +166,7 @@ choose case tab_1.SelectedTab
 	case 1
 		li_ret=tab_1.tabpage_1.dw_template.AcceptText()
 		if li_ret>0 then 
-			if tab_1.tabpage_1.dw_template.Update()>0 then
+			if sqlca.uf_salva(tab_1.tabpage_1.dw_template)>0 then
 				commit;
 			else
 				messagebox("Errore", "Catalogo non salvato!")
@@ -178,7 +178,7 @@ choose case tab_1.SelectedTab
 		long ll_id_template
 		li_ret=tab_1.tabpage_2.dw_testo.AcceptText()
 		if li_ret>0 then 
-			if tab_1.tabpage_2.dw_testo.Update()	>0 then
+			if sqlca.uf_salva(tab_1.tabpage_2.dw_testo)	>0 then
 				commit;
 			else
 				messagebox("Errore", "Catalogo non salvato!")

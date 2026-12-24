@@ -137,10 +137,10 @@ FontFamily FontFamily=Swiss!
 FontPitch FontPitch=Variable!
 end type
 
-event clicked;dw_1.update()
-dw_2.update()
-dw_3.update()
-dw_4.update()
+event clicked;sqlca.uf_salva(dw_1)
+sqlca.uf_salva(dw_2)
+sqlca.uf_salva(dw_3)
+sqlca.uf_salva(dw_4)
 end event
 
 type st_1 from statictext within w_bil_cee_tot_lt

@@ -3415,7 +3415,7 @@ for ll_row= 1 to upperbound(il_contropartita)
 					con_movimento.SetItem(ll_righe,"id_sog_commerciale",ll_id_sog_com)
 					con_movimento.SetItem(ll_righe,"chiave",rs_chiave)
 				end if
-				ll_righe=con_movimento.update()
+				ll_righe=sqlca.uf_salva(con_movimento)
 				if(ll_righe<>1) then MessageBox("Errore","Conto del soggetto commerciale non salvato")
 		else
 				if il_contropartita[ll_row]>0 then 
@@ -3424,7 +3424,7 @@ for ll_row= 1 to upperbound(il_contropartita)
 					con_movimento.SetItem(ll_righe,"id_conto",il_contropartita[ll_row])
 					con_movimento.SetItem(ll_righe,"id_sog_commerciale",ll_id_sog_com)
 					con_movimento.SetItem(ll_righe,"chiave",rs_chiave)
-					ll_righe=con_movimento.update()
+					ll_righe=sqlca.uf_salva(con_movimento)
 					if(ll_righe<>1) then MessageBox("Errore","Conto del soggetto commerciale non salvato")
 				end if
 		end if

@@ -94,7 +94,7 @@ boolean errore=false
 boolean almeno_uno=false
 
 
-dw_single.update(true, false)
+sqlca.uf_salva(dw_single, true, false)
 
 
 FOR i=1 TO dw_single.rowcount()

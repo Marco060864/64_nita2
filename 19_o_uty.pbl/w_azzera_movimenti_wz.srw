@@ -2574,7 +2574,7 @@ event clicked;integer li_ret, a, li_num
 string ls_tipo
 datawindowchild ldw_caus_saldi
 dw_5.accepttext()
-li_ret=dw_5.update()
+li_ret=sqlca.uf_salva(dw_5)
 if li_ret=1 then
 	tab_1.tabpage_5.dw_5.retrieve()
 	tab_1.tabpage_5.dw_5.getchild("id_caus_magazzino",ldw_caus_saldi)

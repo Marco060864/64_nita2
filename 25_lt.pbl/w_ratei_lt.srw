@@ -389,7 +389,7 @@ FontPitch FontPitch=Variable!
 end type
 
 event clicked;INTEGER LI_RET	
-li_ret=dw_single.update()
+li_ret=sqlca.uf_salva(dw_single)
 
 if li_ret<>1 then messagebox("Errore", "Salvataggio non riuscito!")
 

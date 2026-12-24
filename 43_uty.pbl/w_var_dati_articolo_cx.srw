@@ -1019,7 +1019,7 @@ If ll_ret = 1 Then
 				
 	NEXT
 	idw_target.settransobject(sqlca)
-	idw_target.update()
+	sqlca.uf_salva(idw_target)
 	
 	
 	if (sqlca.sqlcode = -1) then
@@ -2437,7 +2437,7 @@ If ll_ret = 1 Then
 		idw_target.DeleteRow(1)	
 	Next
 	idw_target.SetTransObject(SQLCA)
-	idw_target.Update()	
+	sqlca.uf_salva(idw_target)	
 	
 	if (sqlca.sqlcode = -1) then
 		messagebox("DBerror", sqlca.sqlerrtext)

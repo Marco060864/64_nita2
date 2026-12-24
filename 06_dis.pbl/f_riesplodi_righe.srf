@@ -117,7 +117,7 @@ do while sqlca.sqlcode=0
 					riga_new.setitem(1,"id_dis_figlio",id_f)
 					riga_new.setitem(1,"id_componente",ll_null)
 					riga_new.setitemstatus(1,0,Primary!,New!)
-					riga_new.update()
+					sqlca.uf_salva(riga_new)
 					destroy(riga_old)					
 					destroy(riga_new)
 					insert into var_riga_distinta (id_dis_variante,id_riga_distinta)

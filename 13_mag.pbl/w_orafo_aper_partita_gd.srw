@@ -923,7 +923,7 @@ end type
 
 event clicked;
 int rtn
-rtn = dw_2.Update()
+rtn = sqlca.uf_salva(dw_2)
 
 IF rtn = 1 AND SQLCA.SQLNRows > 0 THEN
 	messageBox("Alert","Salvataggio eseguito con successo!")
@@ -950,7 +950,7 @@ end type
 
 event clicked;
 int rtn
-rtn = dw_partite_errate.Update()
+rtn = sqlca.uf_salva(dw_partite_errate)
 
 IF rtn = 1 AND SQLCA.SQLNRows > 0 THEN
 	messageBox("Alert","Salvataggio eseguito con successo!")

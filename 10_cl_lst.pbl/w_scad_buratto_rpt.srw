@@ -195,7 +195,7 @@ end type
 event clicked;integer li_ret
 dw_1.accepttext()
 
-li_ret=dw_1.update()
+li_ret=sqlca.uf_salva(dw_1)
 //li_ret2=sqlca.sqlcode
 //li_ret3=sqlca.sqlnrows
 if li_ret=1 then

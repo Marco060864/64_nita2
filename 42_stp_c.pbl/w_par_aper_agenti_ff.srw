@@ -387,7 +387,7 @@ IF ls_stato <> 'T' then
 			ll_breakrow = ll_breakrow + 1
 	LOOP
 		
-	ds_prepara_partite.update()
+	sqlca.uf_salva(ds_prepara_partite)
 	
 	DESTROY ds_prepara_partite
 	

@@ -344,7 +344,7 @@ else
 	  
 	NEXT
 		
-	li_ret=ds_calcola_cespiti.update()
+	li_ret=sqlca.uf_salva(ds_calcola_cespiti)
 	
 	if li_ret=1 then
 		commit;
@@ -465,7 +465,7 @@ FOR ll_ii=1 TO ll_righe
         DESTROY ds_mov
 NEXT
 		
-li_ret=ds_calcola_cespiti.update()
+li_ret=sqlca.uf_salva(ds_calcola_cespiti)
 
 if li_ret=1 then
 	commit;
@@ -615,7 +615,7 @@ if ll_righe>0 then
 	ds_cancella_mov.rowscopy(1, ll_righe, primary!, dw_3, 1, primary!)
 	ds_cancella_mov.rowsmove(1, ll_righe, primary!, ds_cancella_mov, 1, delete!)
 
-	if ds_cancella_mov.update()=1 then
+	if sqlca.uf_salva(ds_cancella_mov)=1 then
 		commit;
 		Select id_prof_cespite into :ll_id_nor from prof_cespite where prof_base='N';
 		uf_agg_cespiti(ll_id_es,ll_id_nor)
@@ -672,7 +672,7 @@ ds_cancella_mov.settransobject(sqlca)
 ll_righe=ds_cancella_mov.retrieve(ll_id_es)
 if ll_righe>0 then
 	ds_cancella_mov.rowsmove(1, ll_righe, primary!, ds_cancella_mov, 1, delete!)
-	if ds_cancella_mov.update()=1 then
+	if sqlca.uf_salva(ds_cancella_mov)=1 then
 		commit;
 	else
 		rollback;

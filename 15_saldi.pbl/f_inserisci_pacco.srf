@@ -22,7 +22,7 @@ ds_pacco.setitem(ll_riga_inserita, "dataora", adt_datatora)
 
 //insert dba.pacco (codice, chiuso, dataora)
 //values (:as_num_pacco, 'N', datetime(ls_dataora));
-li_ret=ds_pacco.update()
+li_ret=sqlca.uf_salva(ds_pacco)
 //if sqlca.sqlNrows>0 then
 if li_ret=1 then
 	commit;

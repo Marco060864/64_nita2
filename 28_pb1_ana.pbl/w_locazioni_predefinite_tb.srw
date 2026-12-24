@@ -151,7 +151,7 @@ IF dw_loc_pre_tb.ModifiedCount( )+ dw_loc_pre_tb.deletedCount()> 0 THEN
 	ll_ret=messagebox("Attenzione!", "Ci sono cambiamenti non salvati,"& 
 	+" salvare prima di uscire?",question!, yesnocancel!)
 	if ll_ret=1 then
-		dw_loc_pre_tb.update()
+		sqlca.uf_salva(dw_loc_pre_tb)
 		ll_ret=2
 	end if
 end if
@@ -182,7 +182,7 @@ IF dw_loc_pre_tb.ModifiedCount( )+ dw_loc_pre_tb.deletedCount()> 0 THEN
 	ll_ret=messagebox("Attenzione!", "Ci sono cambiamenti non salvati,"& 
 	+" salvare prima di uscire?",question!, yesnocancel!)
 	if ll_ret=1 then
-		dw_loc_pre_tb.update()
+		sqlca.uf_salva(dw_loc_pre_tb)
 	end if
 end if
 if LL_ret=2 or isnull(ll_ret) or ll_ret=0 then
@@ -254,7 +254,7 @@ event clicked;
 integer ll_ret
 ll_ret=messagebox("Attenzione!", "Vuoi salvare i cambiamenti effettuati?",question!, yesno!)
 if ll_ret=1 then
-	dw_loc_pre_tb.update()
+	sqlca.uf_salva(dw_loc_pre_tb)
 end if
 end event
 

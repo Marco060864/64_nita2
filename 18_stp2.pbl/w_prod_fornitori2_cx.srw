@@ -457,7 +457,7 @@ if messagebox("Attenzione!", "Sicuri di voler chiudere alcuni documenti?")=1 the
 		for i=1 to ll_righe
 			ds_chiudi.setitem(i, "chius_forzata", "S")
 		next
-		li_ret=ds_chiudi.update()
+		li_ret=sqlca.uf_salva(ds_chiudi)
 		if li_ret=1 then
 			commit;
 			messagebox("OK!", "Chiusura Documenti al "+string(ldt_a_data, "dd/mm/yyyy")+ " effettuata!")

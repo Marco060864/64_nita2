@@ -18,12 +18,12 @@ Function ulong GetLastError( ) Library "kernel32.dll"
 
 Function ulong FormatMessage( &
 	ulong dwFlags, &
-	ulong lpSource, &
+	longptr lpSource, &
 	ulong dwMessageId, &
 	ulong dwLanguageId, &
 	Ref string lpBuffer, &
 	ulong nSize, &
-	ulong Arguments &
+	longptr Arguments &
 	) Library "kernel32.dll" Alias For "FormatMessageW"
 
 Function boolean QueryPerformanceFrequency ( &
@@ -35,116 +35,116 @@ Function boolean QueryPerformanceCounter ( &
 	) Library "kernel32.dll"
 
 Function ulong FindMimeFromData ( &
-	ulong pBC, &
+	longptr pBC, &
 	string pwzUrl, &
 	blob pBuffer, &
 	ulong cbSize, &
-	ulong pwzMimeProposed, &
+	longptr pwzMimeProposed, &
 	ulong dwMimeFlags, &
-	ref ulong ppwzMimeOut, &
+	ref longptr ppwzMimeOut, &
 	ulong dwReserved &
 	) Library "urlmon.dll"
 
 Function boolean WinHttpCloseHandle ( &
-	ulong hInternet &
+	longptr hInternet &
 	) Library "winhttp.dll"
 
-Function ulong WinHttpOpen ( &
+Function longptr WinHttpOpen ( &
 	string pwszUserAgent, &
 	ulong dwAccessType, &
-	ulong pwszProxyName, &
-	ulong pwszProxyBypass, &
+	longptr pwszProxyName, &
+	longptr pwszProxyBypass, &
 	ulong dwFlags &
 	) Library "winhttp.dll"
 
-Function ulong WinHttpConnect ( &
-	ulong hSession, &
+Function longptr WinHttpConnect ( &
+	longptr hSession, &
 	string pswzServerName, &
 	uint nServerPort, &
 	ulong dwReserved &
 	) Library "winhttp.dll"
 
-Function ulong WinHttpOpenRequest ( &
-	ulong hConnect, &
+Function longptr WinHttpOpenRequest ( &
+	longptr hConnect, &
 	string pwszVerb, &
 	string pwszObjectName, &
-	ulong pwszVersion, &
-	ulong pwszReferrer, &
-	ulong ppwszAcceptTypes, &
+	longptr pwszVersion, &
+	longptr pwszReferrer, &
+	longptr ppwszAcceptTypes, &
 	ulong dwFlags &
 	) Library "winhttp.dll"
 
 Function boolean WinHttpSendRequest ( &
-	ulong hRequest, &
-	ulong pwszHeaders, &
+	longptr hRequest, &
+	longptr pwszHeaders, &
 	ulong dwHeadersLength, &
-	ulong lpOptional, &
+	longptr lpOptional, &
 	ulong dwOptionalLength, &
 	ulong dwTotalLength, &
-	ulong dwContext &
+	longptr dwContext &
 	) Library "winhttp.dll"
 
 Function boolean WinHttpSendRequest ( &
-	ulong hRequest, &
-	ulong pwszHeaders, &
+	longptr hRequest, &
+	longptr pwszHeaders, &
 	ulong dwHeadersLength, &
 	ref blob lpOptional, &
 	ulong dwOptionalLength, &
 	ulong dwTotalLength, &
-	ulong dwContext &
+	longptr dwContext &
 	) Library "winhttp.dll"
 
 Function boolean WinHttpReceiveResponse ( &
-	ulong hRequest, &
-	ulong lpReserved &
+	longptr hRequest, &
+	longptr lpReserved &
 	) Library "winhttp.dll"
 
 Function boolean WinHttpQueryDataAvailable ( &
-	ulong hRequest, &
+	longptr hRequest, &
 	Ref ulong lpdwNumberOfBytesAvailable &
 	) Library "winhttp.dll"
 
 Function boolean WinHttpQueryHeaders ( &
-	ulong hRequest, &
+	longptr hRequest, &
 	ulong dwInfoLevel, &
-	ulong pwszName, &
-	ulong lpBuffer, &
+	longptr pwszName, &
+	longptr lpBuffer, &
 	Ref ulong lpdwBufferLength, &
 	Ref ulong lpdwIndex &
 	) Library "winhttp.dll"
 
 Function boolean WinHttpQueryHeaders ( &
-	ulong hRequest, &
+	longptr hRequest, &
 	ulong dwInfoLevel, &
-	ulong pwszName, &
+	longptr pwszName, &
 	Ref string lpBuffer, &
 	Ref ulong lpdwBufferLength, &
 	Ref ulong lpdwIndex &
 	) Library "winhttp.dll"
 
 Function boolean WinHttpReadData ( &
-	ulong hRequest, &
+	longptr hRequest, &
 	Ref blob lpBuffer, &
 	ulong dwNumberOfBytesToRead, &
 	Ref ulong lpdwNumberOfBytesRead &
 	) Library "winhttp.dll"
 
 Function boolean WinHttpWriteData ( &
-	ulong hRequest, &
+	longptr hRequest, &
 	Ref blob lpBuffer, &
 	ulong dwNumberOfBytesToWrite, &
 	Ref ulong lpdwNumberOfBytesWritten &
 	) Library "winhttp.dll"
 
 Function boolean WinHttpSetOption ( &
-	ulong hInternet, &
+	longptr hInternet, &
 	ulong dwOption, &
 	Ref ulong lpBuffer, &
 	ulong dwBufferLength &
 	) Library "winhttp.dll"
 
 Function boolean WinHttpSetTimeouts ( &
-	ulong hInternet, &
+	longptr hInternet, &
 	ulong dwResolveTimeout, &
 	ulong dwConnectTimeout, &
 	ulong dwSendTimeout, &
@@ -152,7 +152,7 @@ Function boolean WinHttpSetTimeouts ( &
 	) Library "winhttp.dll"
 
 Function boolean WinHttpAddRequestHeaders ( &
-	ulong hRequest, &
+	longptr hRequest, &
 	string pwszHeaders, &
 	ulong dwHeadersLength, &
 	ulong dwModifiers &
@@ -204,7 +204,7 @@ Long il_ConnectTimeout	= 60000
 Long il_SendTimeout		= 30000
 Long il_ReceiveTimeout	= 30000
 
-ULong iul_session, iul_connect, iul_request
+LongPtr iul_session, iul_connect, iul_request //20261224 longptr per i 64 bit
 ULong iul_frequency, iul_begin
 Long il_write_handle, il_write_event
 String is_method
@@ -234,7 +234,7 @@ public function unsignedlong send (readonly blob ablob_data)
 public function unsignedlong geturl (readonly string as_urlname, ref blob ablob_response)
 public function unsignedlong send ()
 public function unsignedlong posturl (readonly string as_urlname, readonly blob ablob_data, readonly string as_mimetype, ref blob ablob_response)
-private function string stringfromptr (unsignedlong aul_ptr)
+private function string stringfromptr (longptr aul_ptr)
 public function string getmimetype (readonly string as_filename, ref blob ablob_filedata)
 public function string getmimetype (readonly string as_filename, ref string as_filedata)
 public function string hex (unsignedlong aul_number, integer ai_digit)
@@ -784,7 +784,7 @@ Return SendData(ablob_data, ablob_response)
 
 end function
 
-private function string stringfromptr (unsignedlong aul_ptr);// -----------------------------------------------------------------------------
+private function string stringfromptr (longptr aul_ptr);// -----------------------------------------------------------------------------
 // SCRIPT:     n_winhttp.StringFromPtr
 //
 // PURPOSE:    This function returns a string from a memory pointer.
@@ -818,7 +818,8 @@ public function string getmimetype (readonly string as_filename, ref blob ablob_
 // -----------------------------------------------------------------------------
 
 String ls_mimetype, ls_errmsg
-ULong lul_ptr, lul_rtn
+LongPtr lul_ptr
+ULong lul_rtn
 
 lul_rtn = FindMimeFromData(0, as_filename, ablob_filedata, &
 				Len(ablob_filedata), 0, 0, lul_ptr, 0)

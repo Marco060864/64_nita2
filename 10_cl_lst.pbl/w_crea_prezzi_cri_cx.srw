@@ -553,7 +553,7 @@ if ll_id_var>0 then
 		end if
 		
 	next
-	if ds_agg_prezzo.update()=1 then
+	if sqlca.uf_salva(ds_agg_prezzo)=1 then
 		commit;
 		messagebox("OK!", "Prezzi salvati correttamente!")
 	else

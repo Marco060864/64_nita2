@@ -87,7 +87,7 @@ if li_righe=1 then
 	ds_crea_dis.setitem(1, "codice", ls_cod_articolo)
 
 	
-	if ds_crea_dis.update()=1 then
+	if sqlca.uf_salva(ds_crea_dis)=1 then
 		commit;
 		ll_id_dis_variante=ds_crea_dis.getitemnumber(1, "id_distinta")
 		ds_crea_dis.dataobject='ds_duplica_r_distinta'
@@ -99,7 +99,7 @@ if li_righe=1 then
 				ds_crea_dis.setitem(i, "id_distinta", ll_id_dis_variante)
 				ds_crea_dis.setitem(i, "id_riga_distinta", li_null)
 			next
-				if ds_crea_dis.update()=1 then
+				if sqlca.uf_salva(ds_crea_dis)=1 then
 					commit;
 				else
 					rollback;
@@ -139,7 +139,7 @@ if li_righe>0 then
 		ds_agg_peso.setitem(i, "peso_netto", ld_qta*ld_peso_nuovo)
 	next
 	
-	if ds_agg_peso.update()=1 then
+	if sqlca.uf_salva(ds_agg_peso)=1 then
 		commit;
 		
 	else
@@ -272,7 +272,7 @@ if ll_id_sog_comm_cliente_variante>0 then
 					ds_prezzo.setitem(ll_riga_inserita, "id_variazione", ll_id_variazione)			
 				end if
 				ds_prezzo.setitem(ll_righe, ls_prezzo, ldc_prezzo)
-				if ds_prezzo.update() =1 then
+				if sqlca.uf_salva(ds_prezzo) =1 then
 					commit;
 				else
 					rollback;
@@ -830,7 +830,7 @@ if li_righe>0 and rowsinserted>0 then
 		next
 		
 		
-		i=dw_unita_confezione2_lt.update()
+		i=sqlca.uf_salva(dw_unita_confezione2_lt)
 		if i=1 then
 			commit;
 			wf_crea_distinta(ll_id_art_padre, ll_id_articolo)

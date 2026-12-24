@@ -191,7 +191,7 @@ if config="default" then
 else
 	LONG LL_RIS
 	ll_ris = dw_1.DeleteRow(ll_row)
-	ll_ris = dw_1.Update(TRUE)
+	ll_ris = sqlca.uf_salva(dw_1, TRUE)
 	if ll_ris<>1 then
 		messagebox("Alert","Cancellazione fallita!")
 	else
@@ -221,7 +221,7 @@ end type
 event clicked;LONG LL_RIS, ll_row
 integer i
 
-ll_ris = dw_1.update(true)
+ll_ris = sqlca.uf_salva(dw_1, true)
 if ll_ris<>1 then
 	messagebox("Alert","Salvataggio fallito!")
 else

@@ -199,7 +199,7 @@ if li_ret >0 then
 	end if
 end if
 
-li_ret=ds_salva_righe.update()
+li_ret=sqlca.uf_salva(ds_salva_righe)
 if li_ret<>1 then 
 	messagebox("Errore!", "Cancellazione righe non effettuata!")
 	return
@@ -217,7 +217,7 @@ if not isnull(ldt_da_data) then
 	end if
 end if
 dw_salva_conf.setitem(1, "id_sog_commerciale", ll_id_sog_com)
-li_ret=dw_salva_conf.update()
+li_ret=sqlca.uf_salva(dw_salva_conf)
 if li_ret<>1 then 
 	messagebox("Errore!", "Salvataggio Testa non effettuato!")
 	return
@@ -238,7 +238,7 @@ for i = 1 to dw_caus_scarico.rowcount()
 	ds_salva_righe.setitem(1, "id_codice", ll_id_codice)
 next
 
-li_ret=ds_salva_righe.update()
+li_ret=sqlca.uf_salva(ds_salva_righe)
 if li_ret<>1 then 
 	messagebox("Errore!", "Configurazione non salvata!")
 else
@@ -404,7 +404,7 @@ if li_message= 1 then
       ll_row = dw_salva_conf.getrow()
       if ll_row > 0 then
          	dw_salva_conf.deleterow(ll_row)
-	         dw_salva_conf.update()
+	         sqlca.uf_salva(dw_salva_conf)
 	         dw_salva_conf.retrieve()
             dw_caus_carico.reset()
             dw_caus_scarico.reset()

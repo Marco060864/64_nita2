@@ -675,7 +675,7 @@ if al_id_doc>0 then
 					ds_prod_2011.setitem(ll_riga_inserita, "id_bollettina", al_id_bollettina)
 					ds_prod_2011.setitem(ll_riga_inserita, "id_doc_produzione", ll_id_riga_pronto)
 					//salvo
-					if ds_prod_2011.update()=1 then
+					if sqlca.uf_salva(ds_prod_2011)=1 then
 						commit;
 					else
 						rollback;
@@ -868,7 +868,7 @@ IF (mid(  pacco_codice , 2, 2 )='03'"Merce Urgente per Scadenza Data Non in List
 					ds_pacco_bollettina.setitem(ll_riga_inserita, "id_pacco", ll_id_pacco)
 					ds_pacco_bollettina.setitem(ll_riga_inserita, "id_bollettina", ll_id_riga_bollettina)
 			
-					if ds_pacco_bollettina.update()<>1 then
+					if sqlca.uf_salva(ds_pacco_bollettina)<>1 then
 						rollback;
 						messagebox("Attenzione!", "Le bollettine non sono state associate al pacco "+ls_test+ "!")
 					else

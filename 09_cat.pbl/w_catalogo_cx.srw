@@ -1527,7 +1527,7 @@ event clicked;integer li_ret
 
 li_ret=tab_1.tabpage_1.dw_catalogo.AcceptText()
 if li_ret>0 then 
-	if tab_1.tabpage_1.dw_catalogo.Update(true,true)>0 then
+	if sqlca.uf_salva(tab_1.tabpage_1.dw_catalogo, true,true)>0 then
 		commit;
 	else
 		messagebox("Errore", "Catalogo non salvato!")
@@ -1537,7 +1537,7 @@ end if
 
 li_ret=tab_1.tabpage_1.dw_riga_catalogo.AcceptText()
 if li_ret>0 then 
-	if tab_1.tabpage_1.dw_riga_catalogo.Update(true,true)>0 then
+	if sqlca.uf_salva(tab_1.tabpage_1.dw_riga_catalogo, true,true)>0 then
 		commit;
 	else
 		messagebox("Errore", "Catalogo non salvato!")
@@ -2010,7 +2010,7 @@ end type
 event clicked;long ll_riga, ll_id_catalogo
 
 ll_riga=dw_catalogo.AcceptText()
-if ll_riga>0 then dw_catalogo.Update(true,true)
+if ll_riga>0 then sqlca.uf_salva(dw_catalogo, true,true)
 
 ll_id_catalogo=dw_catalogo.GetItemNumber(dw_catalogo.GetRow(),"id_catalogo")
 ll_riga=dw_riga_catalogo.InsertRow(0)

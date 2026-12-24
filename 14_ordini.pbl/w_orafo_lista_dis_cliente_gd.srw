@@ -116,7 +116,7 @@ FontFamily FontFamily=Swiss!
 FontPitch FontPitch=Variable!
 end type
 
-event clicked;if dw_lista_dis_cliente.update()=1 then
+event clicked;if sqlca.uf_salva(dw_lista_dis_cliente)=1 then
 	commit;
 else
 	rollback;

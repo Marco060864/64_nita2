@@ -526,7 +526,7 @@ if ll_righe>0 then
 	if ll_id_uc_nuova<>1 then
 		messagebox("Attenzione!", "Stato UC non modificato!")
 	end if
-	ll_id_uc_nuova=ds_uc.update()
+	ll_id_uc_nuova=sqlca.uf_salva(ds_uc)
 	
 	if ll_id_uc_nuova>0 then
 		ll_id_uc_nuova=ds_uc.getitemnumber(1, "id_unita_confezione")
@@ -540,7 +540,7 @@ if ll_righe>0 then
 			if ll_righe<>1 then
 				messagebox("Attenzione!", "Stato prezzo non modificato!")
 			end if
-			ll_righe=ds_prezzo.update()
+			ll_righe=sqlca.uf_salva(ds_prezzo)
 			if ll_righe<>1 then
 				messagebox("Attenzione!", "Impossibile inserire tabella Prezzo. ~r~nInserire prezzo manualmente e riprovare!")
 				
